@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Methods Complete Reference Guide</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f0;--sur:#fff;--s1:#f1efe8;--s0:#e8e6de;
+  --bo:rgba(0,0,0,.09);--bs:rgba(0,0,0,.16);
+  --tx:#1a1a18;--ts:#4a4a46;--tm:#8a8a84;
+  --ac:#1a56db;--acb:#e6f1fb;--acx:#b5d4f4;
+  --gr:#276749;--grb:#eaf3de;--grx:#c0dd97;
+  --wa:#854f0b;--wab:#faeeda;--wax:#fac775;
+  --re:#a32d2d;--reb:#fcebeb;--rex:#f7c1c1;
+  --pu:#3c3489;--pub:#eeedfe;--pux:#afa9ec;
+  --te:#0f6e56;--teb:#e1f5ee;--tex:#5dcaa5;
+  --co:#993c1d;--cob:#faece7;--cox:#f0997b;
+  --rad:7px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:13px}
+
+/* NAV */
+.tnav{background:var(--sur);border-bottom:.5px solid var(--bs);padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:200}
+.tnav h1{font-size:15px;font-weight:500}
+.tnav p{font-size:11px;color:var(--tm);margin-top:2px}
+.npills{display:flex;gap:5px;flex-wrap:wrap}
+.np{padding:5px 11px;border-radius:20px;border:.5px solid var(--bs);background:var(--s1);color:var(--ts);font-size:11px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .14s}
+.np:hover{background:var(--acb);color:var(--ac)}
+.np.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pbtn{padding:6px 13px;border-radius:var(--rad);border:.5px solid var(--bs);background:var(--sur);color:var(--tx);font-size:11px;font-weight:500;cursor:pointer;font-family:inherit}
+.pbtn:hover{background:var(--acb);color:var(--ac)}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:205px;flex-shrink:0;background:var(--sur);border-right:.5px solid var(--bs);padding:.8rem 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.sbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tm);padding:10px 1rem 4px}
+.sbb{display:block;width:100%;text-align:left;padding:7px 1rem;font-size:12px;color:var(--ts);background:none;border:none;border-left:2px solid transparent;cursor:pointer;font-family:inherit;transition:all .13s;line-height:1.4}
+.sbb:hover{background:var(--s1);color:var(--tx)}
+.sbb.active{background:var(--acb);color:var(--ac);border-left-color:var(--ac);font-weight:500}
+.main{flex:1;padding:1.4rem 1.6rem 3rem;min-width:0;overflow-x:auto}
+
+/* SECTIONS */
+.sec{display:none}.sec.active{display:block}
+h2{font-size:20px;font-weight:500;margin-bottom:.3rem}
+h3{font-size:14px;font-weight:600;margin:1.2rem 0 .45rem;color:var(--tx)}
+h4{font-size:12px;font-weight:600;margin:.8rem 0 .3rem;color:var(--ts)}
+p{font-size:12px;line-height:1.75;color:var(--ts);margin-bottom:.6rem}
+
+/* CARDS */
+.card{background:var(--sur);border:.5px solid var(--bs);border-radius:10px;padding:.85rem 1rem;margin-bottom:.85rem}
+.cac{border-left:3px solid var(--ac)}.cgr{border-left:3px solid var(--gr)}
+.cwa{border-left:3px solid var(--wa)}.cre{border-left:3px solid var(--re)}
+.cpu{border-left:3px solid var(--pu)}.cte{border-left:3px solid var(--te)}
+.cco{border-left:3px solid var(--co)}
+
+/* TAGS */
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;margin:2px 2px 2px 0}
+.tbl{background:var(--acb);color:var(--ac)}.tgr{background:var(--grb);color:var(--gr)}
+.twa{background:var(--wab);color:var(--wa)}.tre{background:var(--reb);color:var(--re)}
+.tpu{background:var(--pub);color:var(--pu)}.tte{background:var(--teb);color:var(--te)}
+.tco{background:var(--cob);color:var(--co)}.tgy{background:var(--s1);color:var(--tm);border:.5px solid var(--bs)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.pbl{background:var(--acb);color:var(--ac);border:.5px solid var(--acx)}
+.pco{background:var(--cob);color:var(--co);border:.5px solid var(--cox)}
+
+/* TABLES */
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--sur);border-radius:9px;border:.5px solid var(--bs);overflow:hidden;margin-bottom:1.1rem;font-size:11.5px}
+thead th{background:var(--s1);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.055em;color:var(--tm);padding:9px 11px;text-align:left;border-bottom:.5px solid var(--bs);white-space:nowrap;position:sticky;top:60px;z-index:5}
+tbody td{padding:9px 11px;border-bottom:.5px solid var(--bo);vertical-align:top;line-height:1.6;color:var(--ts)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(26,86,219,.022)}
+tbody tr.hidden{display:none}
+td b,td strong{color:var(--tx)}
+
+/* LISTS */
+ul.tl{padding-left:14px;margin:0}
+ul.tl li{margin-bottom:3px;font-size:11.5px;color:var(--ts)}
+
+/* VAL BARS */
+.vb{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.vi{display:flex;align-items:center;gap:6px}
+.vl{width:66px;color:var(--tm);flex-shrink:0;font-size:9.5px}
+.vt{flex:1;height:5px;background:var(--s1);border-radius:3px;overflow:hidden}
+.vf{height:100%;border-radius:3px}
+.fh{background:var(--gr)}.fm{background:var(--wa)}.fl{background:var(--re)}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.9rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:.9rem}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}.sidebar{display:none}}
+
+/* GOOD/BAD */
+.gb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0}
+.good{background:var(--grb);border:.5px solid var(--grx);border-radius:var(--rad);padding:10px 12px}
+.bad{background:var(--reb);border:.5px solid var(--rex);border-radius:var(--rad);padding:10px 12px}
+.good .gbl{font-size:10px;font-weight:700;color:var(--gr);margin-bottom:4px}
+.bad .gbl{font-size:10px;font-weight:700;color:var(--re);margin-bottom:4px}
+.good p,.bad p{font-size:11.5px;margin:0;color:var(--tx)}
+
+/* CALLOUTS */
+.tip{background:var(--wab);border:.5px solid var(--wax);border-radius:var(--rad);padding:9px 13px;font-size:11px;line-height:1.7;color:var(--tx);margin:8px 0}
+.tip b{color:var(--wa)}
+.note{background:var(--acb);border:.5px solid var(--acx);border-radius:var(--rad);padding:9px 13px;font-size:11px;line-height:1.7;color:var(--tx);margin:8px 0}
+.note b{color:var(--ac)}
+.dnote{background:var(--reb);border:.5px solid var(--rex);border-radius:var(--rad);padding:9px 13px;font-size:11px;line-height:1.7;color:var(--tx);margin:8px 0}
+.dnote b{color:var(--re)}
+
+/* DIVIDER */
+.sh{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tm);padding:14px 0 7px;display:flex;align-items:center;gap:8px}
+.sh::after{content:"";flex:1;height:.5px;background:var(--bs)}
+
+/* PARADIGM BOXES */
+.pr{border-radius:10px;padding:.9rem 1.1rem;margin-bottom:8px}
+.pr-onto{background:var(--pub);border:.5px solid var(--pux)}
+.pr-epis{background:var(--teb);border:.5px solid var(--tex)}
+.pr-theo{background:var(--acb);border:.5px solid var(--acx)}
+.pr-meth{background:var(--grb);border:.5px solid var(--grx)}
+.pr-coll{background:var(--wab);border:.5px solid var(--wax)}
+.prl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.055em;margin-bottom:5px}
+.pr-onto .prl{color:var(--pu)}.pr-epis .prl{color:var(--te)}
+.pr-theo .prl{color:var(--ac)}.pr-meth .prl{color:var(--gr)}.pr-coll .prl{color:var(--wa)}
+.prt{font-size:12px;line-height:1.72;color:var(--tx)}
+
+/* CELL COLOURS */
+.cy{color:var(--gr);font-weight:600;font-size:11px}
+.cn{color:var(--re);font-size:11px}
+.cp{color:var(--wa);font-size:11px}
+
+/* ACCORDION */
+.acc{border:.5px solid var(--bs);border-radius:var(--rad);margin-bottom:8px;overflow:hidden}
+.ach{padding:10px 13px;background:var(--s1);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;color:var(--tx);user-select:none}
+.ach:hover{background:var(--s0)}
+.acarrow{font-size:10px;color:var(--tm);transition:transform .2s}
+.ach.open .acarrow{transform:rotate(180deg)}
+.acb{display:none;padding:12px 13px;background:var(--sur);font-size:11.5px;color:var(--ts);line-height:1.72}
+.acb.open{display:block}
+
+/* STAT */
+.snum{font-size:16px;font-weight:600;color:var(--tx)}
+.sunit{font-size:10px;color:var(--tm)}
+
+/* FILTER */
+.frow{background:var(--sur);border-bottom:.5px solid var(--bo);padding:8px 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.fbl{font-size:10px;color:var(--tm);font-weight:600;margin-right:3px}
+.fb{padding:3px 10px;border-radius:20px;border:.5px solid var(--bs);background:var(--sur);color:var(--ts);font-size:10px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .13s}
+.fb:hover{background:var(--s1)}
+.fb.active{background:var(--acb);color:var(--ac);border-color:var(--acx)}
+
+@media print{
+  .tnav .npills,.tnav .pbtn,.sidebar,.frow{display:none!important}
+  .layout{display:block}.main{padding:0}
+  .sec{display:block!important;page-break-before:always}
+  .sec:first-of-type{page-break-before:avoid}
+  thead th{position:static;top:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="tnav">
+  <div>
+    <h1>Research Methods &mdash; Complete Reference Guide</h1>
+    <p>Ontology &middot; Epistemology &middot; Paradigms &middot; Qual &amp; Quant Methods &middot; Hypothesis &middot; Sampling &middot; Validity &middot; Fallbacks</p>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <div class="npills">
+      <button class="np active" onclick="goSec('onto')">Philosophy</button>
+      <button class="np" onclick="goSec('paradigm')">Paradigms</button>
+      <button class="np" onclick="goSec('methods')">Methods</button>
+      <button class="np" onclick="goSec('hypo')">Hypothesis</button>
+      <button class="np" onclick="goSec('sampling')">Sampling</button>
+      <button class="np" onclick="goSec('strategy')">Strategy</button>
+      <button class="np" onclick="goSec('justify')">Sample Size</button>
+      <button class="np" onclick="goSec('fallback')">Fallbacks</button>
+      <button class="np" onclick="goSec('validity')">Validity</button>
+      <button class="np" onclick="goSec('matrix')">Matrix</button>
+      <button class="np" onclick="goSec('evidence')">Formulas</button>
+    </div>
+    <button class="pbtn" onclick="window.print()">&#128438; Print / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sbl">Philosophy</div>
+  <button class="sbb active" onclick="goSec('onto')">Ontology &amp; Epistemology</button>
+  <button class="sbb" onclick="goSec('paradigm')">Research Paradigms</button>
+  <div class="sbl">Research Design</div>
+  <button class="sbb" onclick="goSec('methods')">Qual &amp; Quant Methods</button>
+  <button class="sbb" onclick="goSec('hypo')">Hypothesis &amp; Propositions</button>
+  <div class="sbl">Sampling</div>
+  <button class="sbb" onclick="goSec('sampling')">All Sampling Techniques</button>
+  <button class="sbb" onclick="goSec('strategy')">Selection Strategies</button>
+  <button class="sbb" onclick="goSec('justify')">Sample Size Justification</button>
+  <button class="sbb" onclick="goSec('fallback')">Fallbacks &amp; Pitfalls</button>
+  <div class="sbl">Validity</div>
+  <button class="sbb" onclick="goSec('validity')">Validity &amp; Rigour</button>
+  <button class="sbb" onclick="goSec('matrix')">Full Comparison Matrix</button>
+  <div class="sbl">Evidence-Based Formulas</div>
+  <button class="sbb" onclick="goSec('evidence')">Formulas by Study Design</button>
+  <button class="sbb" onclick="goSec('evidence')">Yamane &amp; Cochran</button>
+  <button class="sbb" onclick="goSec('evidence')">Saturation Techniques</button>
+</aside>
+
+<main class="main">
+
+<!-- ══ SECTION 1: ONTOLOGY ══ -->
+<div id="onto" class="sec active">
+  <h2>Ontology &amp; Epistemology</h2>
+  <p>Before choosing a method, every researcher must articulate their philosophical position. These two foundational questions shape every downstream decision: what counts as data, how knowledge is produced, what validity means, and which methods are legitimate.</p>
+  <div class="g2">
+    <div class="pr pr-onto">
+      <div class="prl">Ontology &mdash; The Nature of Reality</div>
+      <div class="prt"><strong>What is real? Does reality exist independently of the observer?</strong><br><br>
+      Ontology asks: is there a single objective reality waiting to be discovered, or are there multiple realities constructed by different people in different contexts? Your answer determines whether you believe research should measure reality or interpret it.</div>
+    </div>
+    <div class="pr pr-epis">
+      <div class="prl">Epistemology &mdash; The Nature of Knowledge</div>
+      <div class="prt"><strong>How can we know what we know? What counts as valid knowledge?</strong><br><br>
+      Epistemology asks: what is the relationship between the knower and the known? Can the researcher stand outside and observe objectively, or is the researcher inevitably part of what is studied?</div>
+    </div>
+  </div>
+  <h3>The Research Onion (Saunders, Lewis &amp; Thornhill, 2019)</h3>
+  <p style="font-size:11px;color:var(--tm)">Working from the outside in &mdash; each layer constrains the next.</p>
+  <div class="pr pr-onto" style="margin-bottom:6px"><div class="prl">Layer 1 &mdash; Ontology (outermost)</div><div class="prt"><strong>Objectivism (Realism):</strong> Reality exists independently of social actors. Favours quantitative research.<br><strong>Constructionism:</strong> Reality is socially constructed. Multiple realities coexist. Favours qualitative research.<br><strong>Pragmatism:</strong> Reality is what is useful. Both views may be relevant depending on the question. Favours mixed methods.</div></div>
+  <div class="pr pr-epis" style="margin-bottom:6px"><div class="prl">Layer 2 &mdash; Epistemology</div><div class="prt"><strong>Positivism:</strong> Knowledge from observable, measurable phenomena. Researcher detached, value-free.<br><strong>Interpretivism:</strong> Knowledge from subjective meanings. Researcher is part of research.<br><strong>Critical Realism:</strong> Reality exists but accessed only through concepts and theories; seeks causal mechanisms.<br><strong>Pragmatism:</strong> Knowledge is whatever helps solve real problems.</div></div>
+  <div class="pr pr-theo" style="margin-bottom:6px"><div class="prl">Layer 3 &mdash; Research Approach</div><div class="prt"><strong>Deductive:</strong> Theory &rarr; hypothesis &rarr; data &rarr; test. Top-down. Associated with positivism.<br><strong>Inductive:</strong> Data &rarr; patterns &rarr; theory. Bottom-up. Associated with interpretivism.<br><strong>Abductive:</strong> Move between data and theory. Best explanation. Associated with pragmatism.</div></div>
+  <div class="pr pr-meth" style="margin-bottom:6px"><div class="prl">Layer 4 &mdash; Research Strategy</div><div class="prt">Experiment &middot; Survey &middot; Case study &middot; Action research &middot; Grounded theory &middot; Ethnography &middot; Archival research &middot; Narrative inquiry &mdash; each aligned with different philosophical positions.</div></div>
+  <div class="pr pr-coll" style="margin-bottom:6px"><div class="prl">Layer 5 &mdash; Time Horizon</div><div class="prt"><strong>Cross-sectional:</strong> Snapshot at one point in time. <strong>Longitudinal:</strong> Same participants measured over multiple time points &mdash; can show change and causal precedence.</div></div>
+  <h3>Full Comparison: Ontological &amp; Epistemological Positions</h3>
+  <table>
+    <thead><tr><th>Position</th><th>Ontological stance</th><th>Epistemological stance</th><th>Researcher role</th><th>Preferred methods</th><th>Knowledge claims</th><th>RAI education consideration</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Positivism</strong></td><td>Single objective reality; facts independent of observer</td><td>Detached, value-free observer; knowledge through measurement</td><td>Outsider; objective; neutral</td><td>Experiments, surveys, statistics</td><td>Universal laws; generalisable; replicable</td><td>Testing whether RAI training causes measurable bias detection improvement. Risks reducing complex human-AI relationships to numbers.</td></tr>
+      <tr><td><strong>Post-Positivism</strong></td><td>Reality exists but imperfectly knowable; probabilistic truth</td><td>Objectivity is goal but never fully achieved; triangulation required</td><td>Mostly outsider; acknowledges fallibility</td><td>Surveys, quasi-experiments, MM</td><td>Probabilistic; tentative; revisable</td><td>Most common education research position. Acknowledges that measuring student trust in AI is imperfect but still worth systematic pursuit.</td></tr>
+      <tr><td><strong>Interpretivism / Constructivism</strong></td><td>Reality socially constructed; multiple realities coexist</td><td>Researcher part of research; values shape findings</td><td>Insider; co-constructor; reflexive</td><td>Interviews, ethnography, GT, case study</td><td>Contextual; particular; transferable not generalisable</td><td>Essential for understanding how teachers construct meaning around AI authority or how students experience algorithmic decisions as fair or unfair.</td></tr>
+      <tr><td><strong>Critical Realism</strong></td><td>Layered reality &mdash; empirical events, actual mechanisms, real structures</td><td>Knowledge requires identifying causal mechanisms, not just correlations</td><td>Theoretically engaged; seeks depth structures</td><td>Mixed methods, case studies, process tracing</td><td>Mechanistic; context-dependent; generative</td><td>Powerful for explaining why RAI interventions work in some schools but not others &mdash; seeks the generative mechanism (e.g., teacher agency) beneath observed outcomes.</td></tr>
+      <tr><td><strong>Pragmatism</strong></td><td>Reality is what works; truth is contextual and instrumental</td><td>Knowledge judged by practical consequences; pluralist in method</td><td>Problem-solver; method-agnostic</td><td>Mixed methods, action research, design-based</td><td>Practical; actionable; context-specific</td><td>Dominant in applied education research. Appropriate when developing and testing a RAI implementation framework.</td></tr>
+      <tr><td><strong>Transformative / Critical</strong></td><td>Reality shaped by power structures; social justice is ontological concern</td><td>Knowledge is political; research should serve marginalised groups</td><td>Advocate; change agent; participatory</td><td>PAR, feminist research, critical ethnography</td><td>Emancipatory; locally situated; action-oriented</td><td>Vital when studying how AI systems in education replicate caste, gender, or class inequities.</td></tr>
+    </tbody>
+  </table>
+  <h3>Key Philosophical Considerations for RAI Education Research</h3>
+  <div class="g2">
+    <div class="card cwa"><h4>Do not choose a paradigm after choosing a method</h4><p>A common error is to design a survey first and then describe yourself as "positivist." Philosophical position must be chosen first &mdash; it constrains which questions are legitimate and what counts as rigour.</p></div>
+    <div class="card cac"><h4>Mixed methods require philosophical reconciliation</h4><p>Combining surveys and interviews is only legitimate if your paradigm permits it. Pragmatism explicitly allows this. Mixing positivist surveys with interpretivist interviews without acknowledging the tension is philosophically incoherent.</p></div>
+    <div class="card cgr"><h4>Be reflexive about your own position</h4><p>Especially in qualitative research, your ontological position shapes what you notice and how you interpret data. Write a reflexivity statement: who you are, your assumptions, and how they might shape the research.</p></div>
+    <div class="card cpu"><h4>RAI research is inherently value-laden</h4><p>Even "objective" measurement of algorithmic bias encodes normative assumptions about what fairness means. Be explicit about whose conception of fairness your instruments operationalise.</p></div>
+  </div>
+</div>
+
+<!-- ══ SECTION 2: PARADIGMS ══ -->
+<div id="paradigm" class="sec">
+  <h2>Research Paradigms</h2>
+  <p>A paradigm packages ontological, epistemological, and methodological commitments into a coherent framework for inquiry. Your paradigm must be declared before your design, not derived from it.</p>
+  <table>
+    <thead><tr><th>Paradigm</th><th>Ontology</th><th>Epistemology</th><th>Methodology</th><th>Hypothesis or Proposition?</th><th>Preferred sampling</th><th>Goal</th><th>Rigour criteria</th></tr></thead>
+    <tbody>
+      <tr><td><strong><span class="tag tbl">Positivism</span></strong></td><td>Objective single reality</td><td>Value-free; researcher as outsider</td><td>Deductive; experimental; survey</td><td><span class="tag tbl">Hypothesis required</span> &mdash; directional, falsifiable H0 and H1</td><td>Probabilistic random (SRS, stratified, cluster)</td><td>Explain, predict, control; establish causal laws</td><td>Internal validity, reliability, objectivity, statistical power</td></tr>
+      <tr><td><strong><span class="tag tte">Interpretivism</span></strong></td><td>Constructed multiple realities</td><td>Value-bound; researcher as insider</td><td>Inductive; phenomenology; GT; ethnography</td><td><span class="tag tpu">Proposition preferred</span> &mdash; guides inquiry without predicting outcome</td><td>Purposive, theoretical, snowball</td><td>Understand meanings; interpret lived experience</td><td>Credibility, transferability, dependability, confirmability</td></tr>
+      <tr><td><strong><span class="tag tgr">Pragmatism</span></strong></td><td>Contextual; what works</td><td>Pluralist; method determines epistemology</td><td>Abductive; mixed methods</td><td><span class="tag tbl">Both</span> &mdash; hypotheses for quant; propositions for qual</td><td>Mixed: probabilistic for quant, purposive for qual</td><td>Solve practical problems; actionable knowledge</td><td>Both quantitative and qualitative rigour + integration quality</td></tr>
+      <tr><td><strong><span class="tag tco">Critical Realism</span></strong></td><td>Layered reality</td><td>Fallible; theory-laden; seeks mechanisms</td><td>Retroductive; case study; mixed</td><td><span class="tag tpu">Theoretical propositions</span> about generative mechanisms</td><td>Purposive; theoretical; realist case selection</td><td>Explain causal mechanisms; identify conditions of operation</td><td>Theoretical coherence; mechanism identification; context sensitivity</td></tr>
+      <tr><td><strong><span class="tag tre">Transformative</span></strong></td><td>Reality shaped by power</td><td>Political; standpoint; advocacy</td><td>PAR; critical ethnography</td><td><span class="tag tpu">Critical propositions</span> about structural inequality</td><td>Community-based; participatory</td><td>Challenge inequity; empower marginalised groups</td><td>Catalytic validity; participatory authenticity; social action outcomes</td></tr>
+    </tbody>
+  </table>
+  <h3>RAI Education Examples by Paradigm</h3>
+  <div class="g3">
+    <div class="card cac">
+      <div style="font-size:10px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Positivist Study</div>
+      <p style="font-size:11.5px"><strong>RQ:</strong> Does RAI curriculum training significantly improve students' bias detection scores?<br><br><strong>Design:</strong> RCT &mdash; 400 students; pre-post ANCOVA; controlling for prior AI literacy<br><br><strong>H0:</strong> No significant difference (alpha = .05)<br><strong>H1:</strong> RAI-trained students score higher (expected d &ge; 0.4)</p>
+    </div>
+    <div class="card cte">
+      <div style="font-size:10px;font-weight:700;color:var(--te);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Interpretivist Study</div>
+      <p style="font-size:11.5px"><strong>RQ:</strong> How do teachers construct meaning around professional authority when AI challenges their judgments?<br><br><strong>Design:</strong> Phenomenology &mdash; 20 purposive teachers; semi-structured interviews; IPA analysis<br><br><strong>P1:</strong> Teachers' interpretations are shaped by prior professional identity, school culture, and AI explanation quality.</p>
+    </div>
+    <div class="card cgr">
+      <div style="font-size:10px;font-weight:700;color:var(--gr);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Pragmatist Mixed Methods</div>
+      <p style="font-size:11.5px"><strong>RQ:</strong> What implementation conditions enable RAI framework to improve trust and outcomes?<br><br><strong>Design:</strong> QUAN survey (N=400) + QUAL interviews (n=30) + institutional cases (n=6)<br><br><strong>H1:</strong> RAI training increases trust (QUAN)<br><strong>P1:</strong> Trust mediated by institutional culture (QUAL)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 3: METHODS ══ -->
+<div id="methods" class="sec">
+  <h2>Qualitative &amp; Quantitative Methods</h2>
+  <p>Method choice follows from paradigm, not preference. Each method below includes its philosophical home, whether it requires a hypothesis or proposition, preferred sampling, and key analytical approach.</p>
+
+  <div class="sh">Quantitative Methods</div>
+  <table>
+    <thead><tr><th>Method</th><th>Paradigm</th><th>H or P?</th><th>Preferred sampling</th><th>Data collected</th><th>Analysis</th><th>Advantages</th><th>Limitations</th><th>RAI example</th></tr></thead>
+    <tbody>
+      <tr><td><b>True Experiment (RCT)</b></td><td><span class="tag tbl">Positivist</span></td><td><span class="tag tbl">Hypothesis required</span></td><td>Random assignment; stratified random from population</td><td>Pre-post test scores; behavioural outcomes</td><td>t-test, ANOVA, ANCOVA, mixed ANOVA</td><td>Strongest causal inference; controls confounds; replicable</td><td>Ethical complexity in education; Hawthorne effect; hard to blind; artificial</td><td>Randomly assign 200 students to RAI curriculum vs. control; measure bias detection pre-post</td></tr>
+      <tr><td><b>Quasi-Experiment</b></td><td><span class="tag tpu">Post-positivist</span></td><td><span class="tag tbl">Hypothesis</span></td><td>Systematic; matched comparison groups</td><td>Pre-post scores; archival records</td><td>DiD, regression discontinuity, PSM</td><td>More feasible in real classrooms; higher ecological validity than RCT</td><td>Selection bias; less internal validity; confounding hard to rule out</td><td>Compare schools that adopted RAI policy vs. matched schools that did not</td></tr>
+      <tr><td><b>Survey Research</b></td><td><span class="tag tbl">Positivist</span></td><td><span class="tag tbl">H1 or RQ</span></td><td>Stratified random, cluster, systematic</td><td>Likert scales, semantic differentials, ranking</td><td>Descriptive, regression, SEM, FA</td><td>Large N; efficient; standardised; generalisable</td><td>Cannot infer causation; social desirability; surface-level data</td><td>National survey of 1,000 students on AI trust and fairness perceptions</td></tr>
+      <tr><td><b>Correlational / Predictive</b></td><td><span class="tag tbl">Positivist</span></td><td><span class="tag tbl">H1 &mdash; relational</span></td><td>Random; large N required</td><td>Multiple continuous variables</td><td>Multiple regression, SEM, path analysis, moderation</td><td>Tests relationships among many variables; identifies predictors</td><td>Correlation &ne; causation; multicollinearity; cross-sectional cannot establish temporality</td><td>Predict student trust from transparency, fairness, prior AI literacy, school type</td></tr>
+      <tr><td><b>Longitudinal / Panel</b></td><td><span class="tag tpu">Post-positivist</span></td><td><span class="tag tbl">H1 &mdash; change over time</span></td><td>Stratified random at baseline; retain same participants</td><td>Repeated measures of same constructs</td><td>RM-ANOVA, LGM, HLM</td><td>Shows change; establishes temporal precedence; controls stable individual differences</td><td>Attrition; expensive; testing effects; history effects</td><td>Track student RAI literacy and AI trust at baseline, 6 months, 12 months</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Qualitative Methods</div>
+  <table>
+    <thead><tr><th>Method</th><th>Paradigm</th><th>H or P?</th><th>Preferred sampling</th><th>Data collected</th><th>Analysis</th><th>Advantages</th><th>Limitations</th><th>RAI example</th></tr></thead>
+    <tbody>
+      <tr><td><b>Phenomenology</b></td><td><span class="tag tte">Interpretivist</span></td><td><span class="tag tpu">Proposition</span> &mdash; essence of lived experience</td><td>Purposive &mdash; lived experience; 6&ndash;15 participants</td><td>In-depth interviews; lived descriptions</td><td>IPA; Moustakas transcendental phenomenology; epoche (bracketing)</td><td>Rich subjective experience; reveals what is taken for granted</td><td>Small n; requires bracketing; time-intensive; not generalisable</td><td>What is it like to be a teacher whose judgment is overridden by an AI grading system?</td></tr>
+      <tr><td><b>Grounded Theory</b></td><td><span class="tag tte">Interpretivist</span></td><td><em>No prior proposition</em> &mdash; theory emerges</td><td>Theoretical sampling &mdash; determined by emerging theory</td><td>Interviews; observations; documents; memos</td><td>Open, axial, selective coding (Strauss &amp; Corbin); constant comparative method</td><td>Builds new theory; rigorous iterative process; grounded in participants</td><td>Time-intensive; concurrent data collection and analysis required</td><td>How do teachers develop their personal theories of appropriate AI reliance over time?</td></tr>
+      <tr><td><b>Ethnography</b></td><td><span class="tag tte">Interpretivist</span></td><td><span class="tag tpu">Proposition</span> &mdash; cultural patterns</td><td>Purposive site selection; total population within site</td><td>Observation; field notes; interviews; artefacts</td><td>Thick description; thematic; interpretive</td><td>Holistic; captures natural behaviour; reveals cultural norms invisible to outsiders</td><td>Months or years; researcher effects; ethical access; difficult to generalise</td><td>12-month immersion in school adopting AI tools &mdash; how does AI become part of classroom culture?</td></tr>
+      <tr><td><b>Case Study</b></td><td><span class="tag tte">Interpretivist</span> / <span class="tag tco">CR</span></td><td><span class="tag tpu">Proposition</span> &mdash; about case and context</td><td>Purposive &mdash; typical, extreme, deviant, revelatory</td><td>Interviews, documents, observations, artefacts</td><td>Within-case analysis; cross-case; pattern matching; explanation building</td><td>Contextual depth; multiple sources; retains real-world complexity</td><td>Not statistically generalisable; boundary definition difficult</td><td>Comparative study of 6 schools with contrasting RAI implementation outcomes</td></tr>
+      <tr><td><b>Narrative Inquiry</b></td><td><span class="tag tte">Interpretivist</span></td><td><span class="tag tpu">Proposition</span> &mdash; stories and identity</td><td>Purposive; 3&ndash;8 with rich stories</td><td>Life history interviews; autobiographical accounts</td><td>Narrative analysis; restorying</td><td>Captures identity and change; honours participant voice</td><td>Very small n; interpretive subjectivity; not replicable</td><td>How have teachers' career narratives shaped their acceptance or resistance to AI assessment?</td></tr>
+      <tr><td><b>Discourse Analysis</b></td><td><span class="tag tte">Interpretivist</span> / <span class="tag tre">Critical</span></td><td><span class="tag tpu">Critical proposition</span> &mdash; power in language</td><td>Purposive document selection</td><td>Policy documents; school communications; media texts</td><td>CDA (Fairclough); Foucauldian DA</td><td>Reveals hidden power dynamics; examines how language constructs reality</td><td>Highly interpretive; no single correct reading; inter-rater reliability difficult</td><td>How do school AI policy documents construct AI as authoritative and teachers as implementers?</td></tr>
+      <tr><td><b>Action Research</b></td><td><span class="tag tgr">Pragmatist</span> / <span class="tag tre">Transformative</span></td><td><span class="tag tpu">Practical proposition</span> &mdash; what needs changing</td><td>Community-based; all stakeholders</td><td>Observations; interviews; reflective journals; action logs</td><td>Cyclical: plan&rarr;act&rarr;observe&rarr;reflect; thematic; collaborative</td><td>Directly improves practice; empowers practitioners; bridges research-practice gap</td><td>Limited generalisability; insider bias; scope limited to local context</td><td>Teachers and students co-design a RAI awareness programme through cycles of action and reflection</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Mixed Methods Designs</div>
+  <table>
+    <thead><tr><th>Design</th><th>Paradigm</th><th>Structure</th><th>H or P?</th><th>Preferred sampling</th><th>When to use</th><th>RAI example</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sequential Explanatory</b></td><td><span class="tag tgr">Pragmatist</span></td><td>QUAN &rarr; qual (qual explains QUAN findings)</td><td>H for QUAN strand; P for qual strand</td><td>Stratified random (QUAN); purposive subsample (qual)</td><td>When quant results need explanation &mdash; "why" follow-up after "what" finding</td><td>Survey 400 students on trust &rarr; interview 20 lowest scorers to understand why</td></tr>
+      <tr><td><b>Sequential Exploratory</b></td><td><span class="tag tgr">Pragmatist</span></td><td>QUAL &rarr; quan (qual generates items for QUAN instrument)</td><td>P (qual); H (quan)</td><td>Purposive (qual); stratified random (quan)</td><td>When no validated instrument exists</td><td>Interviews with 20 teachers &rarr; develop RAI acceptance scale &rarr; validate with 300</td></tr>
+      <tr><td><b>Concurrent Triangulation</b></td><td><span class="tag tgr">Pragmatist</span></td><td>QUAN + QUAL simultaneously (equal weight)</td><td>Both H and P</td><td>Probabilistic (QUAN); purposive (QUAL)</td><td>Confirming findings from both strands; triangulation</td><td>Survey and interviews simultaneously; compare student self-reports with engagement data</td></tr>
+      <tr><td><b>Embedded Design</b></td><td><span class="tag tgr">Pragmatist</span></td><td>One dominant; other nested (QUAN + qual sub-study)</td><td>H for dominant strand</td><td>Dominant strand drives sampling; embedded strand purposive within</td><td>Smaller qual strand enriches primarily quantitative study</td><td>RCT with embedded interview case studies of 6 "outlier" participants</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ SECTION 4: HYPOTHESIS ══ -->
+<div id="hypo" class="sec">
+  <h2>Hypothesis &amp; Propositions</h2>
+  <p>The type of knowledge claim you make &mdash; hypothesis or proposition &mdash; is determined by your paradigm, not your preference. Using a hypothesis in qualitative research is philosophically incoherent; using only propositions in a quantitative study is untestable.</p>
+  <table>
+    <thead><tr><th>Feature</th><th>Null Hypothesis (H0)</th><th>Alternative Hypothesis (H1)</th><th>Qualitative Proposition</th><th>Critical / Theoretical Proposition</th></tr></thead>
+    <tbody>
+      <tr><td><b>Paradigm</b></td><td>Positivist; post-positivist</td><td>Positivist; post-positivist</td><td>Interpretivist; pragmatist</td><td>Critical realist; transformative</td></tr>
+      <tr><td><b>Purpose</b></td><td>States no effect; the default position to be falsified</td><td>States expected direction and nature of effect</td><td>Guides inquiry; states what is being explored without predicting outcome</td><td>Claims about structural mechanisms or power relations</td></tr>
+      <tr><td><b>Falsifiable?</b></td><td><span class="cy">Yes &mdash; essential</span></td><td><span class="cy">Yes &mdash; essential</span></td><td><span class="cn">No &mdash; guides not tests</span></td><td><span class="cn">No &mdash; evaluated through theoretical coherence</span></td></tr>
+      <tr><td><b>Statistical test?</b></td><td><span class="cy">Yes</span></td><td><span class="cy">Yes</span></td><td><span class="cn">No</span></td><td><span class="cn">No</span></td></tr>
+      <tr><td><b>RAI education example</b></td><td>"There is no significant difference in bias detection scores between RAI-trained and control students (alpha = .05)"</td><td>"RAI-trained students will score significantly higher on bias detection than control students (expected d &ge; 0.5)"</td><td>"Students' trust in AI feedback is shaped by their perception of whether the AI can account for their individual learning context"</td><td>"AI grading systems in low-income schools reproduce educational inequalities by encoding middle-class pedagogical norms"</td></tr>
+      <tr><td><b>Evaluated by</b></td><td>p-value, effect size, confidence interval</td><td>p-value, effect size, confidence interval</td><td>Credibility, resonance, transferability, analytic rigour</td><td>Theoretical coherence; empirical plausibility; explanatory power</td></tr>
+      <tr><td><b>Common error</b></td><td>Accepting H0 as proof of no effect (absence of evidence is not evidence of absence)</td><td>Treating p&lt;.05 alone as proof; ignoring effect size</td><td>Mistaking it for a hypothesis and trying to test it statistically</td><td>Making claims without theoretical grounding</td></tr>
+    </tbody>
+  </table>
+  <h3>Which methods require which type of claim?</h3>
+  <table>
+    <thead><tr><th>Method</th><th>Requires</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>RCT / Experiment</td><td><span class="tag tbl">Directional H1 + H0</span></td><td>Statistical test needs a null to reject; power analysis requires expected effect size</td></tr>
+      <tr><td>Survey (inferential)</td><td><span class="tag tbl">H0 and H1 per RQ</span></td><td>Each inferential test implies a null; reporting without H0 obscures the logic of significance testing</td></tr>
+      <tr><td>Regression / Correlational</td><td><span class="tag tbl">H1 stating expected direction</span></td><td>Regression tests whether beta is not 0; the null is always beta = 0; state expected direction from theory</td></tr>
+      <tr><td>Phenomenology</td><td><span class="tag tpu">Proposition</span></td><td>Phenomenology suspends prior assumptions (epoche); a hypothesis would contaminate the inquiry</td></tr>
+      <tr><td>Grounded Theory</td><td><em>No prior proposition</em></td><td>GT requires approaching data with theoretical sensitivity, not predetermined propositions</td></tr>
+      <tr><td>Case Study</td><td><span class="tag tpu">Theoretical propositions</span></td><td>Yin (2018): case study propositions direct attention without predetermining findings</td></tr>
+      <tr><td>Ethnography</td><td><span class="tag tpu">Broad proposition</span></td><td>Ethnography is exploratory; narrow hypotheses constrain observation of unexpected phenomena</td></tr>
+      <tr><td>Sequential Explanatory MM</td><td><span class="tag tbl">H1 for QUAN</span> + <span class="tag tpu">P for QUAL</span></td><td>Each strand operates within its own epistemological rules; mixing them confuses both</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ SECTION 5: SAMPLING ══ -->
+<div id="sampling" class="sec">
+  <h2>Sampling Techniques</h2>
+  <p>Sampling strategy must align with your paradigm, research question, and the generalisability claims you wish to make. Use the filter below to narrow by method type.</p>
+  <div class="frow">
+    <span class="fbl">Filter:</span>
+    <button class="fb active" onclick="filterSamp('all',this)">All</button>
+    <button class="fb" onclick="filterSamp('prob',this)">Probabilistic</button>
+    <button class="fb" onclick="filterSamp('nonprob',this)">Non-probabilistic</button>
+    <button class="fb" onclick="filterSamp('quant',this)">Quantitative preferred</button>
+    <button class="fb" onclick="filterSamp('qual',this)">Qualitative preferred</button>
+  </div>
+  <table id="st">
+    <thead><tr><th>Type</th><th>Technique</th><th>Paradigm</th><th>When to use</th><th>Advantages</th><th>Limitations</th><th>Preferred for H or P?</th><th>Selection strategy</th><th>Sample size</th><th>Justification method</th><th>Fallback</th><th>Validity impact</th></tr></thead>
+    <tbody>
+      <tr data-type="prob" data-design="quant">
+        <td><span class="pill pbl">Probabilistic</span></td>
+        <td><b>Simple Random (SRS)</b></td>
+        <td><span class="tag tbl">Positivist</span><br><span class="tag tpu">Post-pos.</span></td>
+        <td><ul class="tl"><li>Complete frame available</li><li>Homogeneous population</li><li>Equal prob. needed</li><li>Small-medium population</li></ul></td>
+        <td><ul class="tl"><li>Known equal inclusion probability</li><li>Eliminates selection bias</li><li>Supports all inferential statistics</li><li>Simple to audit</li></ul></td>
+        <td><ul class="tl"><li>Requires complete frame</li><li>May miss small subgroups</li><li>Difficult for dispersed populations</li></ul></td>
+        <td><span class="tag tbl">Hypothesis</span></td>
+        <td><ul class="tl"><li>Number all population units</li><li>Use random number generator (seed and record)</li><li>Select n unique units</li><li>Pre-generate replacement list</li></ul></td>
+        <td><div class="snum">384+</div><div class="sunit">95% CI, &plusmn;5% margin, unknown proportion</div></td>
+        <td><ul class="tl"><li>n = Z&sup2;p(1-p)/e&sup2;</li><li>G*Power: alpha=.05, power=.80, effect size</li><li>Add 20% for attrition</li></ul></td>
+        <td><ul class="tl"><li>Incomplete frame &rarr; stratified with available strata</li><li>Low response &rarr; increase initial n by 1/response rate</li><li>No frame &rarr; quota with caveats</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Internal</div><div class="vt"><div class="vf fh" style="width:90%"></div></div></div><div class="vi"><div class="vl">External</div><div class="vt"><div class="vf fh" style="width:88%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fh" style="width:92%"></div></div></div></div></td>
+      </tr>
+      <tr data-type="prob" data-design="quant">
+        <td><span class="pill pbl">Probabilistic</span></td>
+        <td><b>Stratified Random</b></td>
+        <td><span class="tag tbl">Positivist</span><br><span class="tag tpu">Post-pos.</span></td>
+        <td><ul class="tl"><li>Distinct subgroups exist</li><li>Subgroup comparison needed</li><li>Small subgroups need oversampling</li></ul></td>
+        <td><ul class="tl"><li>Guarantees subgroup representation</li><li>More precise than SRS for same N</li><li>Enables valid subgroup comparison</li></ul></td>
+        <td><ul class="tl"><li>Must know strata beforehand</li><li>Frame needed per stratum</li><li>Complex analysis required</li><li>Disproportional needs weighting</li></ul></td>
+        <td><span class="tag tbl">Hypothesis</span></td>
+        <td><ul class="tl"><li>Define strata from theory</li><li>Obtain list within each stratum</li><li>Proportional or Neyman allocation</li><li>SRS within each stratum</li><li>Document seed and ratios</li></ul></td>
+        <td><div class="snum">30&ndash;50 per stratum</div><div class="sunit">Total N = &Sigma; stratum n</div></td>
+        <td><ul class="tl"><li>Power analysis per stratum</li><li>Proportional: n_h = n &times; (N_h/N)</li><li>Neyman: n_h &prop; N_h &times; &sigma;_h</li></ul></td>
+        <td><ul class="tl"><li>Incomplete stratum &rarr; combine similar strata</li><li>Low stratum response &rarr; oversample initially</li><li>Ill-defined strata &rarr; SRS with post-hoc weighting</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Internal</div><div class="vt"><div class="vf fh" style="width:90%"></div></div></div><div class="vi"><div class="vl">External</div><div class="vt"><div class="vf fh" style="width:95%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fh" style="width:93%"></div></div></div></div></td>
+      </tr>
+      <tr data-type="prob" data-design="quant">
+        <td><span class="pill pbl">Probabilistic</span></td>
+        <td><b>Systematic Random</b></td>
+        <td><span class="tag tbl">Positivist</span></td>
+        <td><ul class="tl"><li>Large ordered list</li><li>SRS logistically impractical</li><li>Admin/quality control sampling</li><li>List has no periodic pattern</li></ul></td>
+        <td><ul class="tl"><li>Simple after first selection</li><li>Spreads sample evenly</li><li>Faster than SRS for large lists</li></ul></td>
+        <td><ul class="tl"><li>Periodicity bias if list has cycles matching k</li><li>Only first unit truly random</li><li>Hidden ordering effects</li></ul></td>
+        <td><span class="tag tbl">Hypothesis</span></td>
+        <td><ul class="tl"><li>Number population units</li><li>Calculate k = N/n</li><li>Select random start r &isin; [1,k]</li><li>Select every k-th unit</li><li>Check list for periodicity first</li></ul></td>
+        <td><div class="snum">Same as SRS</div><div class="sunit">k = N/n; check for periodicity</div></td>
+        <td><ul class="tl"><li>Same formula as SRS</li><li>Runs test to detect periodicity</li><li>Verify no k-periodic pattern</li></ul></td>
+        <td><ul class="tl"><li>Periodicity detected &rarr; switch to SRS</li><li>List ordered on key variable &rarr; stratify first, then systematic</li><li>No list &rarr; cluster sample</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Internal</div><div class="vt"><div class="vf fh" style="width:85%"></div></div></div><div class="vi"><div class="vl">External</div><div class="vt"><div class="vf fm" style="width:72%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fm" style="width:74%"></div></div></div></div></td>
+      </tr>
+      <tr data-type="prob" data-design="quant">
+        <td><span class="pill pbl">Probabilistic</span></td>
+        <td><b>Cluster Sampling</b></td>
+        <td><span class="tag tbl">Positivist</span><br><span class="tag tpu">Post-pos.</span></td>
+        <td><ul class="tl"><li>Population naturally grouped in clusters</li><li>No individual-level frame</li><li>Geographically dispersed</li><li>Budget constraints</li></ul></td>
+        <td><ul class="tl"><li>Cost-efficient</li><li>No individual frame required</li><li>Feasible for large dispersed populations</li></ul></td>
+        <td><ul class="tl"><li>Less precise than SRS &mdash; ICC inflates variance</li><li>DEFF requires larger total N</li><li>Must account for clustering in analysis (HLM)</li></ul></td>
+        <td><span class="tag tbl">Hypothesis</span></td>
+        <td><ul class="tl"><li>List all clusters</li><li>Randomly select clusters (SRS or PPS)</li><li>Study all/subsample within clusters</li><li>Use PPS if clusters vary greatly in size</li></ul></td>
+        <td><div class="snum">20&ndash;50 clusters</div><div class="sunit">Total N = SRS n &times; DEFF</div></td>
+        <td><ul class="tl"><li>DEFF = 1 + (m-1) &times; ICC</li><li>School ICC typically 0.05&ndash;0.25</li><li>N = SRS n &times; DEFF</li><li>Need &ge;20 clusters</li></ul></td>
+        <td><ul class="tl"><li>Too few clusters &rarr; multi-stage with sub-sampling</li><li>ICC unknown &rarr; use conservative ICC=0.20</li><li>Clusters too homogeneous &rarr; stratify clusters first</li><li>Analysis error &rarr; rerun with HLM</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Internal</div><div class="vt"><div class="vf fm" style="width:68%"></div></div></div><div class="vi"><div class="vl">External</div><div class="vt"><div class="vf fm" style="width:72%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fm" style="width:65%"></div></div></div></div></td>
+      </tr>
+      <tr data-type="prob" data-design="quant">
+        <td><span class="pill pbl">Probabilistic</span></td>
+        <td><b>Multi-Stage Sampling</b></td>
+        <td><span class="tag tbl">Positivist</span><br><span class="tag tpu">Post-pos.</span></td>
+        <td><ul class="tl"><li>National or international studies</li><li>Hierarchical population structure</li><li>PISA/TIMSS/NFHS-type surveys</li></ul></td>
+        <td><ul class="tl"><li>Combines stratification and clustering</li><li>Highly cost-efficient at national scale</li><li>Frame needed only at each successive stage</li></ul></td>
+        <td><ul class="tl"><li>Compounding DEFF across stages</li><li>Complex analysis required</li><li>Errors at primary stage amplified throughout</li></ul></td>
+        <td><span class="tag tbl">Hypothesis</span></td>
+        <td><ul class="tl"><li>Stage 1: Stratify and select PSUs (districts)</li><li>Stage 2: Select SSUs within PSUs (schools)</li><li>Stage 3: Select individuals within SSUs</li><li>Apply PPS at each stage where sizes vary</li></ul></td>
+        <td><div class="snum">500&ndash;10,000+</div><div class="sunit">Compound DEFF applies</div></td>
+        <td><ul class="tl"><li>Use PinT or Optimal Design software</li><li>DEFF_total = DEFF1 &times; DEFF2</li><li>Define precision at national and sub-national levels</li></ul></td>
+        <td><ul class="tl"><li>DEFF exceeds budget &rarr; reduce stages; accept lower sub-national precision</li><li>PSUs inaccessible &rarr; replacement PSU protocol</li><li>Outdated frame &rarr; update Stage 1 only</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Internal</div><div class="vt"><div class="vf fm" style="width:70%"></div></div></div><div class="vi"><div class="vl">External</div><div class="vt"><div class="vf fh" style="width:90%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fm" style="width:67%"></div></div></div></div></td>
+      </tr>
+      <tr style="background:var(--s1)"><td colspan="12" style="padding:9px 11px;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tm)">Non-Probabilistic Sampling &mdash; findings cannot be statistically generalised to the population</td></tr>
+      <tr data-type="nonprob" data-design="qual">
+        <td><span class="pill pco">Non-probabilistic</span></td>
+        <td><b>Purposive / Judgmental</b></td>
+        <td><span class="tag tte">Interpretivist</span><br><span class="tag tgr">Pragmatist</span></td>
+        <td><ul class="tl"><li>Qualitative; information-rich cases</li><li>Expert consultation</li><li>Maximum variation needed</li></ul></td>
+        <td><ul class="tl"><li>Selects most relevant participants</li><li>Maximum variation across dimensions</li><li>Theory-driven; efficient for depth</li></ul></td>
+        <td><ul class="tl"><li>Cannot generalise statistically</li><li>Researcher selection bias</li><li>Requires population knowledge</li></ul></td>
+        <td><span class="tag tpu">Proposition</span></td>
+        <td><ul class="tl"><li>Define criteria from theory</li><li>Build variation matrix (dimensions &times; cells)</li><li>Identify all candidates meeting criteria</li><li>Select to maximise variation; document each decision</li></ul></td>
+        <td><div class="snum">15&ndash;40</div><div class="sunit">interviews; 4&ndash;12 cases; until saturation</div></td>
+        <td><ul class="tl"><li>Theoretical saturation &mdash; no new themes</li><li>Guest &amp; Bunce: saturation ~12 homogeneous; ~20+ heterogeneous</li><li>Max variation: 2&ndash;3 per dimension</li></ul></td>
+        <td><ul class="tl"><li>Key participants refuse &rarr; adjacent network; note limitation</li><li>Saturation not reached &rarr; extend to new variation dimensions</li><li>Access denied &rarr; document analysis of same population</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Credibility</div><div class="vt"><div class="vf fh" style="width:85%"></div></div></div><div class="vi"><div class="vl">Transferab.</div><div class="vt"><div class="vf fm" style="width:55%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fl" style="width:5%"></div></div></div></div></td>
+      </tr>
+      <tr data-type="nonprob" data-design="qual">
+        <td><span class="pill pco">Non-probabilistic</span></td>
+        <td><b>Theoretical Sampling</b></td>
+        <td><span class="tag tte">Interpretivist</span></td>
+        <td><ul class="tl"><li>Grounded theory only</li><li>Iterative data collection and analysis</li><li>Theory-building studies</li></ul></td>
+        <td><ul class="tl"><li>Maximum theory generation</li><li>Conceptually dense findings</li><li>New participant types added as theory demands</li></ul></td>
+        <td><ul class="tl"><li>Cannot plan in advance</li><li>Requires GT expertise</li><li>Timeline unpredictable</li></ul></td>
+        <td><em>No prior proposition</em></td>
+        <td><ul class="tl"><li>Begin with 3&ndash;5 purposive initial cases</li><li>Analyse concurrently</li><li>Next selection guided by emerging categories</li><li>Continue until theoretical saturation</li><li>Document each sampling decision in memos</li></ul></td>
+        <td><div class="snum">20&ndash;30</div><div class="sunit">Until theoretical saturation; no predetermined N</div></td>
+        <td><ul class="tl"><li>Saturation = no new categories, properties, or dimensions</li><li>Fusch &amp; Ness (2015): saturation AND sufficiency</li><li>Power analysis epistemologically incompatible</li></ul></td>
+        <td><ul class="tl"><li>Saturation elusive &rarr; expand sampling frame to new contexts</li><li>Timeline rigid &rarr; switch to purposive with saturation goal</li><li>Funding ends &rarr; report as "provisional theory"</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Credibility</div><div class="vt"><div class="vf fh" style="width:90%"></div></div></div><div class="vi"><div class="vl">Dependab.</div><div class="vt"><div class="vf fh" style="width:87%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fl" style="width:0%"></div></div></div></div></td>
+      </tr>
+      <tr data-type="nonprob" data-design="qual quant">
+        <td><span class="pill pco">Non-probabilistic</span></td>
+        <td><b>Snowball Sampling</b></td>
+        <td><span class="tag tte">Interpretivist</span></td>
+        <td><ul class="tl"><li>Hidden or hard-to-reach populations</li><li>No sampling frame exists</li><li>Social network studies</li></ul></td>
+        <td><ul class="tl"><li>Only feasible method when no frame exists</li><li>Leverages social trust</li><li>Rapid access to closed networks</li></ul></td>
+        <td><ul class="tl"><li>Homophily bias &mdash; recruits resemble seeds</li><li>Cannot control sample composition</li><li>Unknown inclusion probabilities</li></ul></td>
+        <td><span class="tag tpu">Proposition</span></td>
+        <td><ul class="tl"><li>Select 3&ndash;5 diverse seeds from different network positions</li><li>Each seed refers 2&ndash;3 others meeting criteria</li><li>Maintain referral log</li><li>Monitor for homophily; diversify seeds if detected</li></ul></td>
+        <td><div class="snum">20&ndash;60</div><div class="sunit">Stop when new chains yield no new types</div></td>
+        <td><ul class="tl"><li>No formal method &mdash; stop when no variation</li><li>Start with &ge;3 diverse seeds</li><li>RDS extension for quasi-probabilistic inference</li><li>Document why snowball was necessary</li></ul></td>
+        <td><ul class="tl"><li>Homophily severe &rarr; new seeds from underrepresented positions</li><li>Chain terminates early &rarr; new seeds from different entry points</li><li>Statistical inference needed &rarr; switch to RDS with coupon tracking</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Internal</div><div class="vt"><div class="vf fm" style="width:58%"></div></div></div><div class="vi"><div class="vl">External</div><div class="vt"><div class="vf fl" style="width:28%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fl" style="width:12%"></div></div></div></div></td>
+      </tr>
+      <tr data-type="nonprob" data-design="quant qual">
+        <td><span class="pill pco">Non-probabilistic</span></td>
+        <td><b>Quota Sampling</b></td>
+        <td><span class="tag tpu">Post-positivist</span></td>
+        <td><ul class="tl"><li>Market research; commercial surveys</li><li>Proportional representation needed but random infeasible</li><li>Online panel surveys</li></ul></td>
+        <td><ul class="tl"><li>Ensures proportional subgroup coverage</li><li>Faster and cheaper than stratified random</li><li>Works without frame</li></ul></td>
+        <td><ul class="tl"><li>Selection within quota non-random</li><li>CIs technically invalid</li><li>Unknown inclusion probabilities</li></ul></td>
+        <td><span class="tag tbl">H or RQ</span> (with caveats)</td>
+        <td><ul class="tl"><li>Set quota proportions from census data</li><li>Calculate n_cell = N &times; (cell%)</li><li>Recruit until each cell is filled</li><li>Close cells when quota met</li><li>Document who recruited and when cells closed</li></ul></td>
+        <td><div class="snum">100&ndash;600+</div><div class="sunit">Quota cells = N &times; group proportion</div></td>
+        <td><ul class="tl"><li>Total N pragmatic or via margin-of-error formula</li><li>Divide by cell proportions from population data</li><li>Add 20% buffer</li><li>State CIs are approximate</li></ul></td>
+        <td><ul class="tl"><li>Cells fill unevenly &rarr; recruit unfilled cells first</li><li>Proportions unknown &rarr; pilot data to estimate</li><li>Statistical claims needed &rarr; switch to stratified random</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Internal</div><div class="vt"><div class="vf fm" style="width:58%"></div></div></div><div class="vi"><div class="vl">External</div><div class="vt"><div class="vf fm" style="width:50%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fl" style="width:28%"></div></div></div></div></td>
+      </tr>
+      <tr data-type="nonprob" data-design="quant qual">
+        <td><span class="pill pco">Non-probabilistic</span></td>
+        <td><b>Convenience Sampling</b></td>
+        <td><span class="tag tpu">Post-positivist</span></td>
+        <td><ul class="tl"><li>Pilot and instrument testing only</li><li>Exploratory early-stage research</li><li>Student projects with limited access</li></ul></td>
+        <td><ul class="tl"><li>Fast, cheap, easy</li><li>Good for instrument piloting</li><li>Can reveal unexpected issues</li></ul></td>
+        <td><ul class="tl"><li>High selection bias &mdash; proximity/self-selection</li><li>Cannot generalise to any population</li><li>p-values technically invalid</li></ul></td>
+        <td><span class="tag tgy">Pilot only</span></td>
+        <td><ul class="tl"><li>Recruit whoever is accessible</li><li>Document all recruitment channels</li><li>Describe sample in full so readers can assess fit</li><li>Never describe as representative</li></ul></td>
+        <td><div class="snum">20&ndash;100</div><div class="sunit">For pilot; larger main study accepts reduced validity</div></td>
+        <td><ul class="tl"><li>No formal method &mdash; pragmatic</li><li>Pilot: n=20&ndash;50 to detect major instrument problems</li><li>State: "size is pragmatic; power analysis not applicable"</li></ul></td>
+        <td><ul class="tl"><li>Population claims needed &rarr; reclassify as pilot; proper sampling for main study</li><li>No other option &rarr; maximise diversity within convenience sample</li><li>Limit claims to "this sample" not "students generally"</li></ul></td>
+        <td><div class="vb"><div class="vi"><div class="vl">Internal</div><div class="vt"><div class="vf fm" style="width:50%"></div></div></div><div class="vi"><div class="vl">External</div><div class="vt"><div class="vf fl" style="width:15%"></div></div></div><div class="vi"><div class="vl">Statistical</div><div class="vt"><div class="vf fl" style="width:20%"></div></div></div></div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ SECTION 6: SELECTION STRATEGY ══ -->
+<div id="strategy" class="sec">
+  <h2>Sample Selection Strategy</h2>
+  <p>A selection strategy is the step-by-step operational plan that translates your chosen technique into fieldwork. Vague strategies create hidden bias that cannot be corrected in analysis.</p>
+
+  <div class="acc">
+    <div class="ach" onclick="toggleAcc(this)">Stratified Random Sampling — Step-by-Step Operational Plan <span class="acarrow">&#9660;</span></div>
+    <div class="acb">
+      <ol style="padding-left:18px;line-height:2.1">
+        <li><b>Define target population</b> precisely: "All Grade 9–11 students in government and private secondary schools in Maharashtra implementing at least one AI-based learning tool in academic year 2025–26."</li>
+        <li><b>Identify strata</b> based on theoretical relevance: School type (Government / Private Aided / Private Unaided) × Zone (Urban / Semi-urban / Rural) × Grade (9 / 10 / 11). Each cross-tabulation cell is a stratum.</li>
+        <li><b>Obtain frame per stratum:</b> UDISE+ database filtered to AI-tool-using schools; verify with district education offices.</li>
+        <li><b>Determine allocation:</b> Proportional (n_h = n × N_h/N) for descriptive aims; Neyman optimal (n_h ∝ N_h × σ_h) for precision; Disproportional if small strata need oversampling for adequate subgroup power.</li>
+        <li><b>Generate random selection</b> within each stratum using R (sample()), Python (random.sample()), or Excel RAND()+SMALL(). Record the random seed for reproducibility.</li>
+        <li><b>Contact selected schools</b> in fixed priority order. If a school declines, activate pre-generated replacement list (randomly selected from same stratum at Step 5).</li>
+        <li><b>Document every step:</b> selection date, frame version, seed number, replacement instances, consent refusals. This is your audit trail for examiners and ethics committees.</li>
+        <li><b>Weight data</b> in analysis if disproportional: w_h = N_h/n_h. Use R survey package or Stata svyset.</li>
+      </ol>
+      <div class="tip"><b>RAI example:</b> 200 Maharashtra schools with AI tools → randomly select 8 from each of 5 zones × 3 school types = 40 schools. Within each, randomly select 10 per grade (9, 10, 11). Target N = 1,200 students across 40 schools.</div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="ach" onclick="toggleAcc(this)">Cluster Sampling — Step-by-Step Operational Plan <span class="acarrow">&#9660;</span></div>
+    <div class="acb">
+      <ol style="padding-left:18px;line-height:2.1">
+        <li><b>Define clusters</b> as natural groupings containing the target population: schools, classrooms, villages.</li>
+        <li><b>List all clusters</b> — this is your primary frame (a list of 200 schools, not 20,000 students).</li>
+        <li><b>Assess cluster size variation:</b> if clusters vary greatly in size, use PPS (Probability Proportional to Size). Larger clusters get higher selection probability; subsample within clusters to equalise contribution.</li>
+        <li><b>Randomly select clusters:</b> SRS of clusters for equal-size; cumulative-size PPS for unequal-size.</li>
+        <li><b>Decide within-cluster sampling:</b> census (all units in selected clusters) if clusters small; random subsample if clusters large.</li>
+        <li><b>Estimate ICC</b> from pilot data or prior literature. School-level ICC for academic outcomes: 0.10–0.25; for attitudes: 0.05–0.15.</li>
+        <li><b>Calculate required N:</b> DEFF = 1 + (m–1) × ICC where m = average cluster size. Required N = SRS n × DEFF.</li>
+        <li><b>In analysis:</b> always use design-corrected SEs. Ignoring clustering underestimates SEs, inflates t-statistics, and creates false positives. Use HLM or sandwich estimator.</li>
+      </ol>
+      <div class="dnote"><b>Critical fallback:</b> If clustering was ignored in analysis post-collection, your significance tests are invalid. Rerun all models with multilevel modelling or cluster-robust SEs. Do not simply re-report without correction.</div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="ach" onclick="toggleAcc(this)">Purposive Sampling (Maximum Variation) — Step-by-Step Operational Plan <span class="acarrow">&#9660;</span></div>
+    <div class="acb">
+      <ol style="padding-left:18px;line-height:2.1">
+        <li><b>Define theoretically important variation dimensions</b> from your research question: for RAI teacher research — years of experience (0–5, 6–15, 15+); AI adoption stage (early / moderate / resistant); school type; subject area; gender.</li>
+        <li><b>Build a variation matrix:</b> map dimensions into a grid. Each cell = a participant type you need. Ensure no cells are empty before you begin recruiting.</li>
+        <li><b>Identify candidates</b> through institutional contacts, professional networks, principals, associations. Recruit specifically for people meeting your criteria — not whoever is convenient.</li>
+        <li><b>Approach in priority order:</b> fill underrepresented cells first. Document each approach, response, and decision with rationale.</li>
+        <li><b>Conduct concurrent analysis:</b> after every 3–4 interviews, review emerging themes. If a new dimension surfaces (e.g., rural vs. urban distinction), add it to the matrix and recruit accordingly.</li>
+        <li><b>Stop when two criteria met:</b> (a) all matrix cells have ≥2 participants AND (b) new interviews yield no new themes (saturation).</li>
+        <li><b>Write a participant profile table</b> in your thesis: pseudonym, years experience, school type, subject, AI adoption stage. Enables readers to assess variation coverage.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="ach" onclick="toggleAcc(this)">Theoretical Sampling (Grounded Theory) — Step-by-Step Operational Plan <span class="acarrow">&#9660;</span></div>
+    <div class="acb">
+      <ol style="padding-left:18px;line-height:2.1">
+        <li><b>Begin with 3–5 purposive initial participants</b> based on your research question. These are your starting point only, not your full sample plan.</li>
+        <li><b>Analyse data immediately</b> after each interview: open code the transcript; write analytic memos; identify emerging categories and their properties.</li>
+        <li><b>Ask: what kind of participant would most advance my understanding of this emerging category?</b> This question — not a predetermined list — is your next sampling decision.</li>
+        <li><b>Sample for dimensional variation within categories:</b> if a category "teacher resistance" has emerged, recruit participants who vary on dimensions of that resistance (principled vs. practical vs. fear-based).</li>
+        <li><b>Actively seek negative cases:</b> deliberately recruit participants who seem to contradict your emerging theory. This refines and strengthens the theory.</li>
+        <li><b>Achieve theoretical saturation:</b> stop when new interviews add no new categories, properties, or dimensional variation — not just when you run out of time.</li>
+        <li><b>Write a sampling memo for each decision</b> explaining the theoretical rationale. These memos are data about your analytic process and must be available for audit.</li>
+      </ol>
+      <div class="note"><b>Key distinction:</b> In purposive sampling you plan who to recruit before data collection. In theoretical sampling the data tells you who to recruit next. Both are legitimate — but using theoretical sampling language while actually using purposive is a methodological misrepresentation that examiners will identify.</div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="ach" onclick="toggleAcc(this)">Snowball Sampling — Strategy for Minimising Homophily Bias <span class="acarrow">&#9660;</span></div>
+    <div class="acb">
+      <ol style="padding-left:18px;line-height:2.1">
+        <li><b>Select 3–5 diverse seeds</b> from different network positions: not all from the same institution or tier. For RAI research: one government school teacher, one private school teacher, one EdTech professional, one school principal.</li>
+        <li><b>Ask each seed to refer 2–3 others</b> who meet inclusion criteria. Provide specific criteria — never ask for "anyone you know."</li>
+        <li><b>Track the referral chain:</b> record who referred whom. Enables identification of converging homogeneous clusters.</li>
+        <li><b>Monitor for homophily:</b> if referrals begin to look identical to seeds in background or views, deliberately recruit new seeds from a different network entry point.</li>
+        <li><b>Set stopping criteria in advance:</b> "We will stop when (a) 3 consecutive chains yield participants indistinguishable from existing participants AND (b) all theoretically important dimensions are covered."</li>
+        <li><b>For Respondent-Driven Sampling (RDS):</b> issue numbered coupons to each participant; track coupon redemption; record self-reported network size. Apply Heckathorn's (1997) RDS estimator for quasi-probabilistic inference.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 7: SAMPLE SIZE JUSTIFICATION ══ -->
+<div id="justify" class="sec">
+  <h2>Sample Size Justification</h2>
+  <p>Reviewers, ethics committees, and examiners require explicit, method-appropriate justification for your sample size. "My supervisor suggested 30" is not a justification. Here are the formal methods for every study type.</p>
+
+  <div class="sh">Quantitative Methods</div>
+  <table>
+    <thead><tr><th>Method</th><th>Formula / Tool</th><th>Inputs required</th><th>RAI education example</th><th>When to use</th><th>Common errors</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>A priori power analysis</b></td>
+        <td>G*Power 3.1 (free); PASS; pwr package in R</td>
+        <td>α (Type I error rate), Power (1–β), Expected effect size (d, f, f², r), Number of groups/predictors</td>
+        <td>Two-group t-test; expected d=0.50 (medium); α=.05; power=.80 → n=64 per group (128 total). Add 20% attrition buffer → recruit 154.</td>
+        <td>When you can specify an expected effect size from theory or prior research. Gold standard for experimental and comparative designs.</td>
+        <td>Using power=.80 without justification for that level; using effect sizes from underpowered prior studies; ignoring attrition in final n</td>
+      </tr>
+      <tr>
+        <td><b>Margin of error formula</b></td>
+        <td>n = Z² · p · (1–p) / e²</td>
+        <td>Z (confidence level: 1.96 for 95%), p (expected proportion; use 0.5 if unknown), e (margin of error; typically 0.05)</td>
+        <td>95% CI, p=0.5, e=0.05 → n = (1.96² × 0.5 × 0.5) / 0.0025 = <strong>384</strong>. For finite population N: adjust with n/(1 + n/N).</td>
+        <td>Descriptive surveys estimating proportions or prevalence. Appropriate when you want a precise estimate, not a test of a specific effect.</td>
+        <td>Using e=0.10 to reduce n; using p≠0.5 without justification; ignoring finite population correction for small populations (&lt;10,000)</td>
+      </tr>
+      <tr>
+        <td><b>Regression rule-of-thumb</b></td>
+        <td>n ≥ 10–20 per predictor (Green, 1991); or n ≥ 50 + 8k for medium R²</td>
+        <td>Number of predictor variables; expected R²; planned interactions</td>
+        <td>10 predictors → n ≥ 100 minimum; Green's formula: n ≥ 50 + 8(10) = 130. Add interaction terms (+1 per interaction). Recommend n ≥ 200.</td>
+        <td>Multiple regression; logistic regression; when formal power analysis is not feasible.</td>
+        <td>Using 10/predictor blindly; not counting interactions as additional predictors; not checking power for your specific R²</td>
+      </tr>
+      <tr>
+        <td><b>SEM minimum</b></td>
+        <td>n ≥ 200 absolute minimum; n ≥ 10 per estimated parameter; Westland (2010) tables for complex models</td>
+        <td>Number of observed variables; latent factors; model complexity; expected non-normality</td>
+        <td>RAI SEM: 3 latent factors × 3 indicators = 9 observed variables; 15 free parameters → n ≥ 150 by 10/parameter rule. Non-normal data → n ≥ 400. Recommend n ≥ 300.</td>
+        <td>Structural equation modelling; confirmatory factor analysis; latent growth curve models.</td>
+        <td>Running SEM on n&lt;100; not accounting for non-normality requiring larger n; claiming model fit with insufficient n</td>
+      </tr>
+      <tr>
+        <td><b>DEFF inflation (cluster/multi-stage)</b></td>
+        <td>Required N = SRS n × DEFF; DEFF = 1 + (m–1) × ICC</td>
+        <td>ICC from pilot or prior literature; average cluster size m; SRS n from power analysis</td>
+        <td>SRS n=200; m=25 students/class; ICC=0.15 → DEFF = 1+(24×0.15) = 4.6 → Required N = 920. Use 40 classes × 25 = 1,000 students.</td>
+        <td>Any cluster or multi-stage design. Mandatory — ignoring DEFF and using SRS n is a serious methodological error.</td>
+        <td>Ignoring DEFF entirely; using ICC from wrong outcome domain; having fewer than 20 clusters (too few for stable variance estimation)</td>
+      </tr>
+      <tr>
+        <td><b>Sensitivity analysis</b></td>
+        <td>G*Power: compute achieved power for given n; or compute minimum detectable effect for given n and power</td>
+        <td>Achieved n; α; number of groups/predictors</td>
+        <td>"With n=180 achieved, α=.05, two-group test: minimum detectable effect = d=0.42 (between small and medium). Power = .80 for d≥0.42."</td>
+        <td>When achieved n differs from planned n due to attrition or refusal. Report minimum detectable effect — do not simply ignore the shortfall.</td>
+        <td>Running sensitivity analysis only to justify inadequate n post-hoc without acknowledging the limitation</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Qualitative Methods</div>
+  <table>
+    <thead><tr><th>Method</th><th>Logic</th><th>Stopping rule</th><th>Documentation required</th><th>RAI example</th><th>Common errors</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Theoretical saturation</b></td>
+        <td>Continue until no new themes, categories, or relationships emerge from new data</td>
+        <td>3 consecutive interviews yield no new codes or dimensional variation</td>
+        <td>Codebook with date each code first emerged; memo documenting the saturation decision; record of final interview confirming saturation</td>
+        <td>"Saturation was reached at interview 22. Three subsequent interviews (23–25) yielded no new codes, confirming saturation (see Appendix C codebook)."</td>
+        <td>Claiming saturation without documenting it; declaring saturation after 8 interviews without adequate variation coverage; confusing data saturation with thematic saturation</td>
+      </tr>
+      <tr>
+        <td><b>Information power</b> (Malterud et al., 2016)</td>
+        <td>Sample adequacy assessed across five criteria: aim specificity, sample specificity, established theory, analytic quality, and dialogue quality — not just participant count</td>
+        <td>When information power is sufficiently high across all five criteria for your specific study</td>
+        <td>Explicit assessment of each criterion in the methods section; cite Malterud et al. (2016) and apply their framework directly</td>
+        <td>"Our n=18 is justified by: narrow aim (teacher AI resistance only), dense prior theoretical framework, purposive homogeneous sample, systematic IPA analysis, and rich extended dialogue per participant."</td>
+        <td>Using information power to justify very small n without genuinely meeting all five criteria; treating it as a post-hoc justification</td>
+      </tr>
+      <tr>
+        <td><b>Purposive variation coverage</b></td>
+        <td>Sample is adequate when all theoretically important variation cells in your matrix are filled with ≥2 participants</td>
+        <td>Variation matrix complete with ≥2 participants per cell</td>
+        <td>Variation matrix (table) with participant pseudonyms per cell; rationale for choosing the dimensions</td>
+        <td>"Our 30-participant sample fills a 3×5 matrix (experience × school type) with 2 participants per cell, ensuring coverage across dimensions most relevant to RAI adoption."</td>
+        <td>Using the variation matrix post-hoc to justify a convenience sample; cells with only 1 participant</td>
+      </tr>
+      <tr>
+        <td><b>Guest, Bunce &amp; Johnson (2006) benchmark</b></td>
+        <td>Empirical finding: for focused homogeneous topic, 70% of themes emerge by interview 6; 92% by interview 12</td>
+        <td>12 for homogeneous sample; 20–30 for heterogeneous or broader topic</td>
+        <td>Citation of Guest et al. (2006); description of sample homogeneity; explanation of how topic breadth influenced n</td>
+        <td>"Following Guest et al. (2006), our n=20 is appropriate given moderate sample heterogeneity across school types and experience levels, and a moderately broad topic scope."</td>
+        <td>Citing Guest et al. to justify n=6 for a complex, multi-site, heterogeneous phenomenon; applying benchmarks mechanically without contextual judgement</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ SECTION 8: FALLBACKS ══ -->
+<div id="fallback" class="sec">
+  <h2>Fallbacks, Pitfalls &amp; Recovery Strategies</h2>
+  <p>No sampling plan survives contact with the field unscathed. These are the most common failures — and how to address them without compromising research integrity or examination credibility.</p>
+
+  <div class="sh">Quantitative Sampling Problems</div>
+  <table>
+    <thead><tr><th>Problem</th><th>Validity threat</th><th>Recovery strategy</th><th>What to report</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Low response rate (&lt;60%)</b></td>
+        <td>Non-response bias: if responders and non-responders differ systematically on key variables, estimates are biased. External validity threatened.</td>
+        <td>① Wave analysis: compare early vs. late responders on key variables (late responders approximate non-responders on key demographics). ② Non-response follow-up: contact 20% random sample of non-responders for key variables only. ③ Propensity weighting if demographic data available for full sampling frame.</td>
+        <td>Response rate, non-response analysis results, any weighting applied. State explicitly if non-response bias could not be ruled out and the direction of likely bias.</td>
+      </tr>
+      <tr>
+        <td><b>Achieved n below planned n</b></td>
+        <td>Underpowered study: real effects missed (Type II error inflated). Confidence intervals wider than planned.</td>
+        <td>① Run sensitivity analysis: report minimum detectable effect at achieved n with α=.05 and power=.80. ② Report observed power for all inferential tests. ③ Register as pilot and propose adequately-powered replication. ④ Do not simply ignore the shortfall.</td>
+        <td>Achieved n, planned n, reason for shortfall, post-hoc sensitivity analysis results. Do NOT present underpowered findings without this qualification.</td>
+      </tr>
+      <tr>
+        <td><b>Sampling frame incomplete or outdated</b></td>
+        <td>Coverage error: excluded units cannot be selected. If excluded units differ from included, estimates are biased in unknown direction.</td>
+        <td>① Document what proportion of target population is missing from frame. ② Use dual-frame methods if a second frame covers excluded units. ③ Narrow target population definition to match available frame. ④ Use auxiliary data to assess direction and magnitude of coverage bias.</td>
+        <td>Frame source and date, estimated coverage rate, whether coverage bias analysis was conducted, revised population definition if narrowed.</td>
+      </tr>
+      <tr>
+        <td><b>Clustering ignored in analysis</b></td>
+        <td>Inflated Type I error: SEs underestimated; t-values too large; too many "significant" results. All inferential conclusions are potentially unreliable.</td>
+        <td>① Rerun all models using multilevel modelling (HLM) or cluster-robust SEs (sandwich estimator). ② Report ICC for each outcome. ③ If multilevel software unavailable: multiply all SEs by √DEFF as correction.</td>
+        <td>Acknowledge the error clearly. Report corrected results alongside original. If conclusions change after correction, caveat or retract original claims.</td>
+      </tr>
+      <tr>
+        <td><b>Serious attrition in longitudinal study</b></td>
+        <td>Attrition bias: if dropouts differ from completers, change estimates are biased. Internal and external validity threatened.</td>
+        <td>① Compare baseline characteristics of completers vs. dropouts on all key variables. ② Multiple imputation for missing data (MICE). ③ Sensitivity analysis under MNAR (Missing Not At Random) assumptions using tipping-point analysis. ④ Report attrition pattern: random vs. systematic.</td>
+        <td>Attrition rate by wave, comparison of dropouts vs. completers, imputation method, sensitivity analysis results.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Qualitative Sampling Problems</div>
+  <table>
+    <thead><tr><th>Problem</th><th>Rigour threat</th><th>Recovery strategy</th><th>What to report</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Key informants refused or unavailable</b></td>
+        <td>Gaps in variation matrix; theoretical blind spots; incomplete understanding of the phenomenon.</td>
+        <td>① Recruit from adjacent population segment. ② Supplement with document analysis for the missing perspective. ③ Use member checking with existing participants to probe the missing perspective indirectly. ④ Acknowledge limitation and assess which conclusions may be affected.</td>
+        <td>Who was missing and why, steps taken to address the gap, which conclusions may be partial as a result.</td>
+      </tr>
+      <tr>
+        <td><b>Saturation claimed too early</b></td>
+        <td>Underdeveloped theory; themes lack dimensional richness; findings surface-level; credibility and dependability threatened.</td>
+        <td>① Return to data with a new coding lens. ② Conduct 3–5 additional interviews targeting underexplored dimensions. ③ Apply negative case analysis to challenge prematurely closed categories.</td>
+        <td>Revised saturation claim with documented evidence. Additional sampling rounds noted with rationale. Evidence that early saturation was tested and confirmed or revised.</td>
+      </tr>
+      <tr>
+        <td><b>Sample homogeneity (all participants too similar)</b></td>
+        <td>Limited transferability; findings may reflect only one type of experience; confirmability threatened.</td>
+        <td>① Deliberately recruit from underrepresented dimensions. ② Seek disconfirming cases. ③ Conduct deviant case analysis on any extreme outlier participants already in sample.</td>
+        <td>Nature of homogeneity, active steps taken to diversify sample, remaining limitations on transferability and which claims must be narrowed as a result.</td>
+      </tr>
+      <tr>
+        <td><b>Researcher positionality not declared</b></td>
+        <td>Confirmability and credibility threatened: reader cannot assess how researcher's background shaped interpretation.</td>
+        <td>① Write a reflexivity statement: who you are, your relationship to the topic, your prior assumptions. ② Keep a reflexive journal throughout fieldwork. ③ Use peer debriefing to surface hidden assumptions.</td>
+        <td>Reflexivity statement in methods section. Reflexive journal available on request. Peer debriefer named and role described.</td>
+      </tr>
+      <tr>
+        <td><b>Snowball sample collapsed into one network</b></td>
+        <td>Homophily bias: findings represent one subgroup only; transferability severely limited.</td>
+        <td>① Stop current chain. ② Re-seed from a different network entry point (different institution, different role, different geography). ③ Recruit 5–8 new seeds from diverse positions. ④ If RDS coupon method used, Heckathorn's estimator can partially correct for homophily.</td>
+        <td>Evidence of network collapse, re-seeding strategy and rationale, remaining limitations on network diversity and what can and cannot be concluded.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Ethical Fallbacks</div>
+  <div class="g2">
+    <div class="card cre"><h4>Ethics approval delayed</h4><p>Never collect data before approval. Use the time for: instrument piloting with your own department (not target population); consent form refinement; pre-registration on OSF or AsPredicted; stakeholder relationship-building without data collection.</p></div>
+    <div class="card cwa"><h4>Participant distress during interview</h4><p>Qualitative research on AI bias, job insecurity, or discrimination may cause distress. Prepare: a stop protocol (participant can end at any time, no consequence); referral list for support services; a debrief script. If distress occurs, pause immediately. Never continue for data's sake.</p></div>
+    <div class="card cpu"><h4>Data breach or loss</h4><p>Notify your institution's data protection officer immediately. Notify affected participants as required by law (DPDPA 2023 in India; GDPR in EU). Document what was lost, when, and how. Assess whether the study can continue. Do not attempt to reconstruct lost data.</p></div>
+    <div class="card cgr"><h4>Unexpected vulnerability discovered in data</h4><p>If analysis reveals a subgroup experiencing unreported harm (e.g., AI systematically failing one gender or caste group), you have an ethical obligation beyond reporting it as a finding. Consider direct notification to the institution, adjusted dissemination strategy, and explicit recommendations for immediate remediation.</p></div>
+  </div>
+</div>
+
+<!-- ══ SECTION 9: VALIDITY ══ -->
+<div id="validity" class="sec">
+  <h2>Validity &amp; Rigour</h2>
+  <p>Validity in quantitative research and trustworthiness in qualitative research serve the same function — they evaluate whether findings are credible, accurate, and meaningful. The criteria differ because the epistemological frameworks differ fundamentally.</p>
+
+  <div class="g2">
+    <div>
+      <h3>Quantitative Validity Framework (Cook &amp; Campbell, 1979)</h3>
+      <table>
+        <thead><tr><th>Type</th><th>Core question</th><th>Key threats</th><th>How to strengthen</th></tr></thead>
+        <tbody>
+          <tr><td><b>Internal validity</b></td><td>Does X truly cause Y in this study?</td><td>History, maturation, testing effect, instrumentation drift, regression to mean, selection bias, experimental mortality</td><td>Random assignment; control groups; blinding; manipulation checks; multiple timepoints; pre-registration</td></tr>
+          <tr><td><b>External validity</b></td><td>Do findings generalise to other people, places, and times?</td><td>Sample unrepresentativeness; artificial lab settings; Hawthorne effect; single site; historical specificity</td><td>Probabilistic sampling; multi-site replication; field settings; diverse samples</td></tr>
+          <tr><td><b>Statistical conclusion validity</b></td><td>Are statistical inferences about relationships correct?</td><td>Low power; violated assumptions; p-hacking; inflated Type I error (multiple comparisons); clustering ignored in analysis</td><td>A priori power analysis; assumption checks reported; Bonferroni/FDR correction; pre-registration; design-corrected SEs for clustered data</td></tr>
+          <tr><td><b>Construct validity</b></td><td>Do our measures actually capture the theoretical constructs?</td><td>Inadequate operationalisation; mono-method bias; demand characteristics; social desirability response bias; construct contamination</td><td>Validated scales with CFA; convergent + discriminant validity evidence; multiple measurement methods; vignettes to reduce social desirability</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Qualitative Trustworthiness (Lincoln &amp; Guba, 1985)</h3>
+      <table>
+        <thead><tr><th>Criterion</th><th>Quant analogue</th><th>What it means</th><th>How to establish</th></tr></thead>
+        <tbody>
+          <tr><td><b>Credibility</b></td><td>Internal validity</td><td>Findings accurately represent participants' realities</td><td>Member checking; prolonged engagement; peer debriefing; negative case analysis; triangulation across methods or sources</td></tr>
+          <tr><td><b>Transferability</b></td><td>External validity</td><td>Readers can judge whether findings apply to their context</td><td>Thick description of context, participants, and setting; purposive sampling for maximum variation; researcher does not claim generalisation — enables reader to assess it</td></tr>
+          <tr><td><b>Dependability</b></td><td>Reliability</td><td>Findings would be consistent if the study were replicated under similar conditions</td><td>Audit trail of all methodological decisions; inquiry audit by external reviewer; documentation of methods, changes, and rationale; reflexive journal</td></tr>
+          <tr><td><b>Confirmability</b></td><td>Objectivity</td><td>Findings are shaped by participants' realities, not researcher bias</td><td>Reflexivity statement; peer debriefing; audit trail; negative case analysis; member checking</td></tr>
+          <tr><td><b>Authenticity</b> (Guba &amp; Lincoln, 1994)</td><td>Ecological validity</td><td>Research fairly represents all viewpoints and catalyses positive change</td><td>Fairness in representation across groups; ontological authenticity (widening understanding); catalytic authenticity (enabling action)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>How Sampling Technique Affects Each Validity Type</h3>
+  <table>
+    <thead><tr><th>Sampling technique</th><th>Internal validity</th><th>External validity</th><th>Statistical conclusion validity</th><th>Construct validity</th><th>Credibility (qual)</th><th>Transferability (qual)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Stratified random</b></td><td class="cy">High (if design controls confounds)</td><td class="cy">Very high — ensures subgroup coverage</td><td class="cy">Very high — probabilistic basis</td><td class="cp">Moderate — depends on instruments</td><td>—</td><td>—</td></tr>
+      <tr><td><b>Simple random (SRS)</b></td><td class="cy">High</td><td class="cy">High (if frame is representative)</td><td class="cy">Very high</td><td class="cp">Moderate</td><td>—</td><td>—</td></tr>
+      <tr><td><b>Cluster (uncorrected)</b></td><td class="cp">Moderate</td><td class="cp">Moderate</td><td class="cn">Low — SEs underestimated; Type I error inflated</td><td class="cp">Moderate</td><td>—</td><td>—</td></tr>
+      <tr><td><b>Cluster (HLM corrected)</b></td><td class="cp">Moderate</td><td class="cp">Moderate–High</td><td class="cy">High — after design correction</td><td class="cp">Moderate</td><td>—</td><td>—</td></tr>
+      <tr><td><b>Purposive (max variation)</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td class="cy">High — relevant, information-rich cases</td><td class="cp">Moderate — thick description required</td></tr>
+      <tr><td><b>Theoretical (GT)</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td class="cy">Very high — saturation evidence provided</td><td class="cp">Moderate — theoretical generalisation only</td></tr>
+      <tr><td><b>Snowball</b></td><td class="cp">Moderate</td><td class="cn">Low</td><td class="cn">Very low</td><td class="cp">Moderate</td><td class="cp">Moderate (if seeds diverse)</td><td class="cn">Low — homophily bias likely</td></tr>
+      <tr><td><b>Quota</b></td><td class="cp">Moderate</td><td class="cp">Moderate</td><td class="cn">Low — CIs technically invalid</td><td class="cp">Moderate</td><td>—</td><td>—</td></tr>
+      <tr><td><b>Convenience</b></td><td class="cp">Moderate</td><td class="cn">Very low</td><td class="cn">Very low — p-values invalid</td><td class="cp">Moderate</td><td class="cn">Low</td><td class="cn">Very low</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ SECTION 10: MATRIX ══ -->
+<div id="matrix" class="sec">
+  <h2>Full Comparison Matrix</h2>
+  <p>Use this section as a quick cross-reference decision guide across all methods, paradigms, and techniques.</p>
+
+  <div class="sh">All Methods × Key Features</div>
+  <table>
+    <thead><tr><th>Method</th><th>Paradigm</th><th>H or P?</th><th>Preferred sampling</th><th>Typical N</th><th>Analysis approach</th><th>Generalisability</th><th>Best for RAI research when...</th></tr></thead>
+    <tbody>
+      <tr><td><b>RCT / Experiment</b></td><td><span class="tag tbl">Positivist</span></td><td><span class="tag tbl">H0 + H1</span></td><td>Random assignment from stratified population</td><td>64–300+ per group</td><td>t-test, ANOVA, ANCOVA</td><td class="cy">High — best causal inference</td><td>Testing whether RAI curriculum causes measurable change in bias detection scores</td></tr>
+      <tr><td><b>Quasi-experiment</b></td><td><span class="tag tpu">Post-positivist</span></td><td><span class="tag tbl">H0 + H1</span></td><td>Systematic; matched comparison</td><td>100–500</td><td>DiD, regression discontinuity, PSM</td><td class="cp">Moderate</td><td>Comparing schools before/after RAI policy adoption when random assignment is impossible</td></tr>
+      <tr><td><b>Survey</b></td><td><span class="tag tbl">Positivist</span></td><td><span class="tag tbl">H1 or RQ</span></td><td>Stratified random; cluster</td><td>300–1,000+</td><td>Regression, SEM, factor analysis</td><td class="cy">High (if probabilistic)</td><td>Measuring RAI awareness, trust, and fairness perceptions at scale across school types</td></tr>
+      <tr><td><b>Longitudinal</b></td><td><span class="tag tpu">Post-positivist</span></td><td><span class="tag tbl">H1 — change over time</span></td><td>Stratified random; retain same participants</td><td>200–600</td><td>LGM, RM-ANOVA, HLM</td><td class="cy">High</td><td>Tracking RAI literacy development and trust across an academic year</td></tr>
+      <tr><td><b>Phenomenology</b></td><td><span class="tag tte">Interpretivist</span></td><td><span class="tag tpu">Proposition</span></td><td>Purposive (lived experience)</td><td>6–15</td><td>IPA; Moustakas transcendental</td><td class="cn">Theoretical only</td><td>Understanding teacher experience of AI authority challenges in depth</td></tr>
+      <tr><td><b>Grounded Theory</b></td><td><span class="tag tte">Interpretivist</span></td><td>None prior</td><td>Theoretical sampling</td><td>20–35</td><td>Open/axial/selective coding; CCM</td><td class="cn">Theoretical only</td><td>Building a new theory of teacher RAI agency from scratch</td></tr>
+      <tr><td><b>Ethnography</b></td><td><span class="tag tte">Interpretivist</span></td><td><span class="tag tpu">Proposition</span></td><td>Purposive site selection</td><td>1–3 sites (months/years)</td><td>Thick description; thematic</td><td class="cn">Context-specific</td><td>Understanding how AI becomes embedded in school culture over time through natural observation</td></tr>
+      <tr><td><b>Case Study</b></td><td><span class="tag tte">Interpretivist</span> / <span class="tag tco">CR</span></td><td><span class="tag tpu">Proposition</span></td><td>Purposive (typical, extreme, deviant)</td><td>4–12 cases</td><td>Within-case; cross-case; pattern matching</td><td class="cn">Analytical generalisation</td><td>Comparing RAI implementation outcomes across contrasting school types</td></tr>
+      <tr><td><b>Action Research</b></td><td><span class="tag tgr">Pragmatist</span></td><td><span class="tag tpu">Practical proposition</span></td><td>Community-based; all stakeholders</td><td>All in community</td><td>Cyclical; collaborative; thematic</td><td class="cn">Local only</td><td>Teachers co-designing and testing a RAI awareness programme through practice</td></tr>
+      <tr><td><b>Sequential Explanatory MM</b></td><td><span class="tag tgr">Pragmatist</span></td><td>H1 (QUAN) + Proposition (QUAL)</td><td>Stratified random (QUAN); purposive subsample (QUAL)</td><td>300+ QUAN; 20–30 QUAL</td><td>Regression then thematic</td><td class="cp">Moderate–High</td><td>Survey reveals unexpected low trust among girls → interviews explain why</td></tr>
+      <tr><td><b>Discourse Analysis</b></td><td><span class="tag tre">Critical</span></td><td><span class="tag tpu">Critical proposition</span></td><td>Purposive document selection</td><td>10–30 documents</td><td>CDA (Fairclough); Foucauldian</td><td class="cn">Context-specific</td><td>Analysing how school AI policy documents position teachers as implementers not professionals</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Paradigm Quick-Reference: Ontology × Epistemology × Methods</div>
+  <table>
+    <thead><tr><th>Paradigm</th><th>Ontology</th><th>Epistemology</th><th>Approach</th><th>H or P?</th><th>Methods</th><th>Sampling</th><th>Analysis</th><th>Validity / Rigour</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag tbl">Positivism</span></td><td>Objective; single reality</td><td>Empiricist; value-free</td><td>Deductive</td><td>H0 + H1</td><td>Experiment, survey, correlational</td><td>Probabilistic random</td><td>Inferential statistics</td><td>Internal + external + statistical + construct validity</td></tr>
+      <tr><td><span class="tag tpu">Post-positivism</span></td><td>Fallible realism</td><td>Critical empiricism; triangulation</td><td>Deductive + abductive</td><td>H1 (probabilistic)</td><td>Survey, quasi-experiment, MM</td><td>Stratified random; cluster</td><td>Statistical + limited qualitative</td><td>Internal + external + triangulation</td></tr>
+      <tr><td><span class="tag tte">Interpretivism</span></td><td>Constructionist; multiple realities</td><td>Subjectivist; value-bound</td><td>Inductive</td><td>Proposition</td><td>Interviews, GT, ethnography, case study, narrative</td><td>Purposive; theoretical; snowball</td><td>Thematic, GT, IPA, narrative</td><td>Credibility, transferability, dependability, confirmability</td></tr>
+      <tr><td><span class="tag tgr">Pragmatism</span></td><td>Pluralist; contextual</td><td>Practical; consequences matter</td><td>Abductive</td><td>Both H and P</td><td>Mixed methods; action research; design-based</td><td>Mixed (probabilistic + purposive)</td><td>Mixed; integration-focused</td><td>Both frameworks + integration quality</td></tr>
+      <tr><td><span class="tag tco">Critical Realism</span></td><td>Layered (empirical / actual / real)</td><td>Theory-laden; fallible; seeks mechanisms</td><td>Retroductive</td><td>Theoretical proposition</td><td>Case study; process tracing; MM</td><td>Purposive (mechanism-revealing cases)</td><td>Mechanistic; realist evaluation</td><td>Theoretical coherence; explanatory power; context sensitivity</td></tr>
+      <tr><td><span class="tag tre">Transformative</span></td><td>Politically constituted; power-shaped</td><td>Standpoint; advocacy; knowledge is political</td><td>Inductive + action</td><td>Critical proposition</td><td>PAR; critical ethnography; feminist research</td><td>Community-based; participatory</td><td>Collaborative; critical; emancipatory</td><td>Catalytic validity; authenticity; social action outcomes</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Sampling Decision Guide</div>
+  <table>
+    <thead><tr><th>If your study is...</th><th>Use this sampling type</th><th>Best technique</th><th>Avoid</th></tr></thead>
+    <tbody>
+      <tr><td>Positivist survey testing hypotheses about a defined population</td><td>Probabilistic</td><td>Stratified random (best); SRS (simpler)</td><td>Convenience, snowball</td></tr>
+      <tr><td>Interpretivist phenomenology exploring lived experience</td><td>Non-probabilistic</td><td>Purposive (max variation); 6–15 participants</td><td>Random sampling (undermines the interpretivist goal of depth over coverage)</td></tr>
+      <tr><td>Grounded theory building new theory from scratch</td><td>Theoretical sampling</td><td>Theoretical sampling only — iterative with analysis</td><td>Pre-determined n; purposive without concurrent analysis</td></tr>
+      <tr><td>National study with no individual frame</td><td>Probabilistic (multi-stage)</td><td>Stratified multistage with PPS</td><td>Convenience; quota</td></tr>
+      <tr><td>Hidden or hard-to-reach population (AI ethics whistleblowers)</td><td>Non-probabilistic</td><td>Snowball (multiple seeds); RDS for inference</td><td>SRS (no frame exists)</td></tr>
+      <tr><td>Mixed methods explanatory study (QUAN then QUAL)</td><td>Mixed</td><td>Stratified random (QUAN) → purposive subsample (QUAL)</td><td>Same sample for both strands (conflates epistemologies)</td></tr>
+      <tr><td>Pilot or instrument development</td><td>Non-probabilistic</td><td>Convenience (n=20–50); document clearly as pilot</td><td>Presenting pilot findings as generalisable</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:11px;color:var(--tm);margin-top:1.4rem;line-height:1.9;border-top:.5px solid var(--bs);padding-top:1rem">
+    <b>Key references:</b>&nbsp;
+    Saunders, M., Lewis, P. &amp; Thornhill, A. (2019). <em>Research methods for business students</em> (8th ed.). Pearson. &nbsp;|&nbsp;
+    Creswell, J.W. &amp; Plano Clark, V.L. (2018). <em>Designing and conducting mixed methods research</em>. SAGE. &nbsp;|&nbsp;
+    Lincoln, Y.S. &amp; Guba, E.G. (1985). <em>Naturalistic inquiry</em>. SAGE. &nbsp;|&nbsp;
+    Malterud, K., Siersma, V.D. &amp; Guassora, A.D. (2016). Sample size in qualitative interview studies. <em>Qualitative Health Research</em>, 26(13). &nbsp;|&nbsp;
+    Cochran, W.G. (1977). <em>Sampling techniques</em> (3rd ed.). Wiley. &nbsp;|&nbsp;
+    Cook, T.D. &amp; Campbell, D.T. (1979). <em>Quasi-experimentation</em>. Houghton Mifflin. &nbsp;|&nbsp;
+    Yin, R.K. (2018). <em>Case study research and applications</em> (6th ed.). SAGE. &nbsp;|&nbsp;
+    Guest, G., Bunce, A. &amp; Johnson, L. (2006). How many interviews are enough? <em>Field Methods</em>, 18(1), 59–82. &nbsp;|&nbsp;
+    Green, S.B. (1991). How many subjects does it take to do a regression analysis? <em>Multivariate Behavioral Research</em>, 26(3), 499–510.
+  </p>
+</div>
+
+
+<!-- ══ SECTION 11: EVIDENCE-BASED SAMPLE SIZE FORMULAS ══ -->
+<div id="evidence" class="sec">
+  <h2>Evidence-Based Sample Size Formulas by Study Design</h2>
+  <p style="font-size:12px;line-height:1.8;color:var(--ts);margin-bottom:.9rem">
+    Based on: <strong>Charan &amp; Biswas (2013)</strong> — "How to Calculate Sample Size for Different Study Designs in Medical Research" (<em>Indian Journal of Psychological Medicine</em>, 35(2):121–126, PMC3775042); and <strong>Taro Yamane (1967)</strong> — simplified formula for finite populations. The core principle: <em>different study designs require different sample size formulas — one formula cannot be used for all designs.</em>
+  </p>
+
+  <div class="note"><b>Key principle (Charan &amp; Biswas, 2013):</b> Pre-study calculation of sample size is mandatory. A sample that is too small will not detect a real effect; a sample that is too large wastes time and money and raises ethical concerns. Calculation must be completed and documented before data collection begins.</div>
+
+  <div class="sh">Formula 1 — Cross-Sectional Studies &amp; Surveys</div>
+  <div class="g2">
+    <div class="card cac">
+      <h4>Qualitative / Categorical variable (e.g., proportion, prevalence)</h4>
+      <div style="background:var(--s1);border-radius:6px;padding:10px 14px;font-family:monospace;font-size:13px;color:var(--tx);margin:.5rem 0">
+        n = Z<sub>1-α/2</sub>² × p × (1–p) / d²
+      </div>
+      <ul class="tl" style="margin-top:.5rem">
+        <li><b>Z<sub>1-α/2</sub></b> = Standard normal variate: <strong>1.96</strong> at 5% Type I error (α=.05); 2.58 at 1% error</li>
+        <li><b>p</b> = Expected proportion from prior studies or pilot. Use <strong>p=0.5</strong> (maximises n) if unknown</li>
+        <li><b>d</b> = Absolute precision / margin of error (researcher-set; typically 0.05)</li>
+      </ul>
+      <div class="tip" style="margin-top:.6rem"><b>RAI example:</b> Expected proportion of students trusting AI feedback = 15% (p=0.15); precision d=0.05; α=5%<br>n = (1.96² × 0.15 × 0.85) / 0.05² = <strong>196 students</strong></div>
+    </div>
+    <div class="card cgr">
+      <h4>Quantitative / Continuous variable (e.g., mean AI literacy score)</h4>
+      <div style="background:var(--s1);border-radius:6px;padding:10px 14px;font-family:monospace;font-size:13px;color:var(--tx);margin:.5rem 0">
+        n = Z<sub>1-α/2</sub>² × SD² / d²
+      </div>
+      <ul class="tl" style="margin-top:.5rem">
+        <li><b>Z<sub>1-α/2</sub></b> = 1.96 at α=.05</li>
+        <li><b>SD</b> = Standard deviation from prior literature or pilot study</li>
+        <li><b>d</b> = Allowable error around mean (researcher sets precision)</li>
+      </ul>
+      <div class="tip" style="margin-top:.6rem"><b>RAI example:</b> Average AI fairness perception score; SD=25 from pilot; precision d=5 points<br>n = (1.96² × 25²) / 5² = <strong>96 students</strong></div>
+    </div>
+  </div>
+
+  <div class="sh">Formula 2 — Case-Control Studies</div>
+  <div class="g2">
+    <div class="card cpu">
+      <h4>Qualitative endpoint (exposed vs. unexposed — odds ratio)</h4>
+      <div style="background:var(--s1);border-radius:6px;padding:10px 14px;font-family:monospace;font-size:13px;color:var(--tx);margin:.5rem 0">
+        n = [r+1)/r × p*(1–p*) × (Z<sub>β</sub> + Z<sub>α/2</sub>)²] / (p₁–p₂)²
+      </div>
+      <ul class="tl" style="margin-top:.5rem">
+        <li><b>r</b> = Ratio of controls to cases (r=1 for equal groups)</li>
+        <li><b>p*</b> = Average proportion exposed = (p₁ + p₂) / 2</li>
+        <li><b>Z<sub>β</sub></b> = 0.84 for 80% power; 1.28 for 90% power</li>
+        <li><b>p₁, p₂</b> = Expected proportions in case and control groups</li>
+      </ul>
+      <div class="tip" style="margin-top:.6rem"><b>Example (Charan &amp; Biswas, 2013):</b> p₁=0.35 (cases), p₂=0.20 (controls); r=1; 80% power → p*=0.275 → <strong>n = 139 per group</strong></div>
+    </div>
+    <div class="card cte">
+      <h4>Quantitative endpoint (mean difference between groups)</h4>
+      <div style="background:var(--s1);border-radius:6px;padding:10px 14px;font-family:monospace;font-size:13px;color:var(--tx);margin:.5rem 0">
+        n = [(r+1)/r × SD² × (Z<sub>β</sub> + Z<sub>α/2</sub>)²] / d²
+      </div>
+      <ul class="tl" style="margin-top:.5rem">
+        <li><b>SD</b> = Pooled standard deviation from prior studies</li>
+        <li><b>d</b> = Expected mean difference between case and control</li>
+        <li><b>r</b> = Ratio of controls to cases</li>
+      </ul>
+      <div class="tip" style="margin-top:.6rem"><b>Example (Charan &amp; Biswas, 2013):</b> d=250g, SD=1000g, r=1, 80% power → <strong>n = 251 per group</strong></div>
+    </div>
+  </div>
+
+  <div class="sh">Formula 3 — Cohort Studies</div>
+  <div class="card cco">
+    <h4>Two-group cohort with event rate comparison</h4>
+    <div style="background:var(--s1);border-radius:6px;padding:10px 14px;font-family:monospace;font-size:13px;color:var(--tx);margin:.5rem 0">
+      n = [Z<sub>α</sub>√(m+1)/m × p*(1–p*) + Z<sub>β</sub>√(p₁(1–p₁)/m + p₂(1–p₂))]² / (p₁–p₂)²<br>
+      where P* = (p₂ + m×p₁)/(m+1)
+    </div>
+    <div class="g2" style="margin-top:.7rem">
+      <ul class="tl">
+        <li><b>p₁</b> = Event probability in control group</li>
+        <li><b>p₂</b> = Event probability in experimental group</li>
+        <li><b>m</b> = Number of controls per experimental subject</li>
+        <li><b>Z<sub>α</sub></b> = 1.96; <b>Z<sub>β</sub></b> = 0.84 for 80% power</li>
+      </ul>
+      <div class="tip"><b>Example (Charan &amp; Biswas, 2013):</b> p₁=0.40 (control event rate), p₂=0.20 (experimental); m=1; 80% power, α=5% → <strong>n = 59 per group</strong><br>
+      <b>RAI application:</b> Cohort of teachers adopting RAI vs. non-adopting; event = "professional autonomy conflict episode"; follow for 1 academic year.</div>
+    </div>
+  </div>
+
+  <div class="sh">Formula 4 — Clinical Trials / Interventional Studies (Two Groups)</div>
+  <div class="g2">
+    <div class="card cac">
+      <h4>Quantitative endpoint (comparing means — unpaired t-test logic)</h4>
+      <div style="background:var(--s1);border-radius:6px;padding:10px 14px;font-family:monospace;font-size:13px;color:var(--tx);margin:.5rem 0">
+        n = 2 × SD² × (Z<sub>α/2</sub> + Z<sub>β</sub>)² / d²
+      </div>
+      <ul class="tl" style="margin-top:.5rem">
+        <li><b>SD</b> = Standard deviation (from pilot or prior research)</li>
+        <li><b>d</b> = Effect size = clinically meaningful difference between means</li>
+        <li>At α=.05, power=80%: (Z<sub>α/2</sub> + Z<sub>β</sub>)² = (1.96 + 0.84)² = 7.84</li>
+      </ul>
+      <div class="tip" style="margin-top:.6rem"><b>Example (Charan &amp; Biswas, 2013):</b> SD=25, d=10 (10mmHg difference meaningful) → n = 2×625×7.84/100 = <strong>98 per group</strong><br>
+      <b>RAI application:</b> Comparing bias detection score (continuous) between RAI-trained vs. control group.</div>
+    </div>
+    <div class="card cgr">
+      <h4>Qualitative endpoint (comparing proportions — two groups)</h4>
+      <div style="background:var(--s1);border-radius:6px;padding:10px 14px;font-family:monospace;font-size:13px;color:var(--tx);margin:.5rem 0">
+        n = 2 × (Z<sub>α/2</sub> + Z<sub>β</sub>)² × P̄(1–P̄) / (p₁–p₂)²
+      </div>
+      <ul class="tl" style="margin-top:.5rem">
+        <li><b>P̄</b> = Pooled proportion = (p₁ + p₂) / 2</li>
+        <li><b>p₁, p₂</b> = Proportions in intervention and control groups</li>
+        <li>Complex designs (&gt;2 groups, matched data): use G*Power software</li>
+      </ul>
+      <div class="tip" style="margin-top:.6rem"><b>Example (Charan &amp; Biswas, 2013):</b> p₁=0.30, p₂=0.20; P̄=0.25; α=5%, power=80% → n = <strong>294 per group</strong><br>
+      <b>RAI application:</b> Comparing proportion of students with "high AI trust" between two curriculum conditions.</div>
+    </div>
+  </div>
+
+  <div class="sh">Formula 5 — The Yamane Formula (Taro Yamane, 1967)</div>
+  <div class="card cwa">
+    <h4>For finite, known populations — simplified survey formula</h4>
+    <div style="background:var(--s1);border-radius:6px;padding:12px 16px;font-family:monospace;font-size:16px;color:var(--tx);margin:.5rem 0;text-align:center;font-weight:600">
+      n = N / (1 + N × e²)
+    </div>
+    <div class="g2" style="margin-top:.8rem">
+      <div>
+        <p style="font-size:12px;font-weight:600;margin-bottom:.4rem">Symbol definitions</p>
+        <table style="margin:0">
+          <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>n</b></td><td>Required sample size</td></tr>
+            <tr><td><b>N</b></td><td>Total (known, finite) population size</td></tr>
+            <tr><td><b>e</b></td><td>Margin of error as decimal (0.05 = 5%; 0.03 = 3%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;margin-bottom:.4rem">Effect of margin of error on n (N=2,000)</p>
+        <table style="margin:0">
+          <thead><tr><th>e</th><th>n</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>10% (0.10)</td><td>95</td><td>Low precision</td></tr>
+            <tr><td>7% (0.07)</td><td>178</td><td></td></tr>
+            <tr><td>5% (0.05)</td><td>333</td><td>Standard</td></tr>
+            <tr><td>3% (0.03)</td><td>690</td><td>High precision</td></tr>
+            <tr><td>1% (0.01)</td><td>1,667</td><td>Near-census</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h4 style="margin-top:.8rem">Worked examples</h4>
+    <div class="g3">
+      <div style="background:var(--grb);border:.5px solid var(--grx);border-radius:6px;padding:9px 12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gr);margin-bottom:4px">Example 1 — e=5%</div>
+        <p style="font-size:11.5px">N=4,000 students; e=0.05<br>n = 4000/(1 + 4000×0.0025)<br>= 4000/11 = <strong>364 students</strong></p>
+      </div>
+      <div style="background:var(--acb);border:.5px solid var(--acx);border-radius:6px;padding:9px 12px">
+        <div style="font-size:10px;font-weight:700;color:var(--ac);margin-bottom:4px">Example 2 — Small population</div>
+        <p style="font-size:11.5px">N=500 teachers; e=0.05<br>n = 500/(1 + 500×0.0025)<br>= 500/2.25 = <strong>222 teachers</strong></p>
+      </div>
+      <div style="background:var(--pub);border:.5px solid var(--pux);border-radius:6px;padding:9px 12px">
+        <div style="font-size:10px;font-weight:700;color:var(--pu);margin-bottom:4px">Example 3 — e=3%</div>
+        <p style="font-size:11.5px">N=10,000 schools; e=0.03<br>n = 10000/(1 + 10000×0.0009)<br>= 10000/10 = <strong>1,000 schools</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">Yamane vs Cochran vs Slovin — Formula Comparison</div>
+  <table>
+    <thead><tr><th>Feature</th><th>Yamane (1967)</th><th>Cochran (1977)</th><th>Slovin's formula</th></tr></thead>
+    <tbody>
+      <tr><td><b>Formula</b></td><td>n = N/(1 + Ne²)</td><td>n = Z²pq/e² (with FPC: n₀/(1+n₀/N))</td><td>n = N/(1+Ne²) — identical to Yamane</td></tr>
+      <tr><td><b>Population type</b></td><td>Finite, known N</td><td>Large or unknown N; FPC for finite</td><td>Finite, known N</td></tr>
+      <tr><td><b>Handles proportion (p)?</b></td><td><span class="cn">No — assumes maximum variability</span></td><td><span class="cy">Yes — explicit p input; use p=0.5 if unknown</span></td><td><span class="cn">No — same assumption as Yamane</span></td></tr>
+      <tr><td><b>Confidence level explicit?</b></td><td><span class="cn">No — assumes 95% implicitly</span></td><td><span class="cy">Yes — Z-score directly in formula</span></td><td><span class="cn">No</span></td></tr>
+      <tr><td><b>Best for</b></td><td>Simple surveys; dissertations; known finite N; quick estimates</td><td>Surveys (small or large N); all inferential studies; when p known</td><td>Same as Yamane — often cited interchangeably</td></tr>
+      <tr><td><b>Advantage</b></td><td>Simple; only 2 inputs; easy to report in methodology chapter</td><td>More precise; handles any population size; explicit confidence</td><td>Identical simplicity to Yamane</td></tr>
+      <tr><td><b>Limitation</b></td><td>Assumes 95% CI; fixed p=0.5; no power analysis; not for hypothesis testing</td><td>Slightly more complex; must specify p; needs FPC adjustment for small N</td><td>Same limitations as Yamane; often incorrectly attributed</td></tr>
+      <tr><td><b>When to use</b></td><td>Survey research; dissertation where N is known; descriptive studies</td><td>Prevalence/proportion estimation; when prior research gives p; hypothesis-generating surveys</td><td>If institution requires Slovin's, note it is equivalent to Yamane</td></tr>
+      <tr><td><b>Non-response adjustment</b></td><td>n_adjusted = n / expected response rate (e.g., n/0.80 for 80% expected response)</td><td>Same adjustment</td><td>Same adjustment</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Formula 6 — Resource Equation Method (Animal / Small-Group Studies)</div>
+  <div class="card cre">
+    <h4>When power analysis inputs (SD, effect size) are unavailable</h4>
+    <div style="background:var(--s1);border-radius:6px;padding:12px 16px;font-family:monospace;font-size:14px;color:var(--tx);margin:.5rem 0;text-align:center;font-weight:600">
+      E = Total subjects − Total groups<br>
+      Optimal: 10 ≤ E ≤ 20
+    </div>
+    <ul class="tl" style="margin-top:.6rem">
+      <li>If E &lt; 10: add more subjects (underpowered)</li>
+      <li>If E &gt; 20: reduce subjects (wasteful; ethical concern in animal research)</li>
+      <li>Example: 4 groups × 8 subjects = 32 total → E = 32–4 = 28 (too high → reduce to 5/group → E=16 ✓)</li>
+      <li><b>Education research application:</b> Useful for small pilot studies comparing teaching conditions (e.g., 3 intervention types × 5 classrooms = 15 units → E=12 ✓)</li>
+    </ul>
+    <div class="tip" style="margin-top:.6rem"><b>Source:</b> Charan &amp; Biswas (2013). Originally developed for animal studies; applicable as a fallback check for any small-group design where precise effect sizes are unavailable.</div>
+  </div>
+
+  <div class="sh">Yamane Formula — Assumptions, Advantages &amp; Limitations</div>
+  <div class="g3">
+    <div class="card cte">
+      <h4>Assumptions</h4>
+      <ul class="tl">
+        <li>Population size N is <strong>known and finite</strong></li>
+        <li>Sampling method is simple random</li>
+        <li>Margin of error e is set by researcher (typically 0.05)</li>
+        <li>Confidence level is <strong>implicitly 95%</strong></li>
+        <li>Population proportion <strong>assumed 0.5</strong> (maximum variability; conservative)</li>
+        <li>Sample is properly selected (formula gives size only, not composition)</li>
+      </ul>
+    </div>
+    <div class="card cgr">
+      <h4>Advantages</h4>
+      <ul class="tl">
+        <li>Only 2 inputs needed: N and e</li>
+        <li>Quick to calculate; easy to explain in methodology chapter</li>
+        <li>Widely accepted in social science, education, business, and dissertation research</li>
+        <li>Conservative — p=0.5 assumption maximises n, reducing risk of undersampling</li>
+        <li>Appropriate when population variance is unknown</li>
+        <li>Easy non-response adjustment: n_adj = n / expected_response_rate</li>
+      </ul>
+    </div>
+    <div class="card cre">
+      <h4>Limitations</h4>
+      <ul class="tl">
+        <li>Does <strong>not</strong> accommodate statistical power — unsuitable for hypothesis testing</li>
+        <li>Confidence level not explicit — assumes 95% without stating it</li>
+        <li>Does not handle stratification — all strata treated equally</li>
+        <li>Not for longitudinal, experimental, or multilevel designs</li>
+        <li>Cannot account for design effects (clustering, stratification)</li>
+        <li>Does not specify who to select — only how many</li>
+        <li>Inappropriate for complex survey designs requiring DEFF inflation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sh">Formula Selector by Study Design</div>
+  <table>
+    <thead><tr><th>Study design</th><th>Variable type</th><th>Recommended formula</th><th>Key inputs</th><th>Software</th></tr></thead>
+    <tbody>
+      <tr><td>Cross-sectional survey (known N)</td><td>Any</td><td><strong>Yamane / Cochran</strong></td><td>N, e (Yamane); Z, p, e (Cochran)</td><td>Calculator / manual</td></tr>
+      <tr><td>Cross-sectional (unknown N or large)</td><td>Proportion</td><td><strong>Cochran: n = Z²pq/e²</strong></td><td>Z=1.96, p=0.5, e=0.05 → n=384</td><td>Manual / OpenEpi</td></tr>
+      <tr><td>Cross-sectional (unknown N)</td><td>Continuous mean</td><td><strong>n = Z²SD²/d²</strong></td><td>SD from pilot, d=precision</td><td>Manual / OpenEpi</td></tr>
+      <tr><td>Case-control study</td><td>Categorical</td><td><strong>Charan &amp; Biswas formula</strong></td><td>p₁, p₂, r, α, power</td><td>OpenEpi, G*Power</td></tr>
+      <tr><td>Case-control study</td><td>Continuous</td><td><strong>Charan &amp; Biswas formula</strong></td><td>SD, d, r, α, power</td><td>OpenEpi, G*Power</td></tr>
+      <tr><td>Cohort study</td><td>Event rate</td><td><strong>Cohort formula</strong></td><td>p₁, p₂, m, α, power</td><td>OpenEpi, PASS</td></tr>
+      <tr><td>RCT / Intervention (2 groups)</td><td>Continuous</td><td><strong>n = 2SD²(Z+Z)²/d²</strong></td><td>SD, d, α=.05, power=.80</td><td>G*Power, PASS</td></tr>
+      <tr><td>RCT / Intervention (2 groups)</td><td>Categorical</td><td><strong>n = 2(Z+Z)²P̄(1-P̄)/(p₁-p₂)²</strong></td><td>p₁, p₂, α, power</td><td>G*Power, PASS</td></tr>
+      <tr><td>Survey for prevalence/proportion</td><td>Proportion</td><td><strong>n = Z²p(1-p)/e²</strong></td><td>Z=1.96, p=0.5, e=0.05</td><td>Manual</td></tr>
+      <tr><td>Small group / pilot / animal</td><td>Any</td><td><strong>Resource equation: E = N_total − N_groups</strong></td><td>Group sizes; target 10≤E≤20</td><td>Manual</td></tr>
+      <tr><td>Multiple regression</td><td>Continuous</td><td><strong>Green (1991): n ≥ 50 + 8k</strong></td><td>k = number of predictors</td><td>G*Power</td></tr>
+      <tr><td>SEM / CFA</td><td>Latent variables</td><td><strong>n ≥ 10 per parameter; minimum 200</strong></td><td>Number of parameters</td><td>Westland tables</td></tr>
+      <tr><td>Cluster / multi-stage</td><td>Any</td><td><strong>SRS n × DEFF</strong></td><td>ICC, m, base n</td><td>Optimal Design, PinT</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Qualitative Saturation Techniques</div>
+  <p>Unlike quantitative research, sample size in qualitative studies is not determined by formula but by the principle of saturation — the point at which new data cease to generate new insights. Four distinct models of saturation exist (Hennink &amp; Kaiser, 2022; Saunders et al., 2018; Glaser &amp; Strauss, 1967).</p>
+
+  <table>
+    <thead><tr><th>Saturation type</th><th>Rooted in</th><th>What "saturated" means</th><th>Stopping rule</th><th>Documentation</th><th>Typical n</th><th>Common error</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Theoretical saturation</b></td>
+        <td>Grounded Theory (Glaser &amp; Strauss, 1967)</td>
+        <td>No new categories, properties, or dimensional variation emerge — theoretical model stabilises</td>
+        <td>"No additional data are being found whereby the researcher can develop properties of the category" (Glaser &amp; Strauss, 1967, p.61). Continue until categories are fully specified with dimensions, properties, and relationships.</td>
+        <td>Memo documenting each sampling decision; codebook showing date each category emerged; saturation memo when final 3 interviews confirm no new properties</td>
+        <td>20–35; no fixed number — guided purely by theory development</td>
+        <td>Confusing theoretical saturation (GT-specific; category development) with generic "data saturation." Using the term in non-GT studies is a methodological error.</td>
+      </tr>
+      <tr>
+        <td><b>Data saturation</b></td>
+        <td>General qualitative research (Francis et al., 2010; Morse, 2015)</td>
+        <td>No new topics, themes, or information surface during data collection — data show redundancy</td>
+        <td>Pre-specify a stopping rule before fieldwork begins. Common rule: "We will stop after 3 consecutive interviews yield no new codes." Apply consistently and document adherence.</td>
+        <td>Codebook with date of first appearance per code; record of which interviews confirmed saturation; researcher memo</td>
+        <td>12–20 for focused homogeneous topic; 25–40 for broad or heterogeneous</td>
+        <td>Claiming saturation without documenting it; declaring it too early (after 6–8 interviews) before adequate variation coverage</td>
+      </tr>
+      <tr>
+        <td><b>Inductive thematic saturation</b></td>
+        <td>Thematic analysis (Braun &amp; Clarke, 2006; Saunders et al., 2018)</td>
+        <td>No new codes or themes identifiable within the data — theme list stabilises</td>
+        <td>Assess after every 3–5 interviews using a cumulative theme emergence chart. Saturation reached when curve flattens (no new themes added in last batch). Guest et al. (2006) validation: 92% of themes emerge by interview 12 in homogeneous samples.</td>
+        <td>Theme emergence chart plotting n against cumulative themes; final codebook; note of last interview adding a new theme</td>
+        <td>12 (homogeneous); 20–30 (heterogeneous); up to 40+ for complex multi-site</td>
+        <td>Confusing number of themes with adequacy of each theme's development; stopping when theme list is complete but themes remain shallow</td>
+      </tr>
+      <tr>
+        <td><b>Information power</b></td>
+        <td>Malterud, Siersma &amp; Guassora (2016)</td>
+        <td>Sample has sufficiently high "information power" across 5 criteria to address the study aim — not a threshold but a continuous assessment</td>
+        <td>Assess five criteria: (1) Aim specificity, (2) Sample specificity, (3) Use of established theory, (4) Analytic quality, (5) Dialogue quality. More of each criterion = fewer participants needed.</td>
+        <td>Explicit discussion of all five criteria in methods section; justify n against each criterion; cite Malterud et al. (2016) directly</td>
+        <td>Can justify n=10–15 for narrow, theory-dense, IPA study with rich data; n=30+ for broad exploratory study</td>
+        <td>Using information power as a post-hoc justification for a convenience sample rather than as a prospective design tool</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Saturation Techniques by Qualitative Method</h3>
+  <table>
+    <thead><tr><th>Qualitative method</th><th>Appropriate saturation type</th><th>Why</th><th>Minimum practical n</th></tr></thead>
+    <tbody>
+      <tr><td><b>Grounded Theory</b></td><td><span class="tag tbl">Theoretical saturation only</span></td><td>GT's defining feature is building theory through theoretical sampling — saturation must be at the level of theoretical category development, not just theme occurrence</td><td>20–35; determined by theory, not preset</td></tr>
+      <tr><td><b>Phenomenology (IPA)</b></td><td><span class="tag tpu">Information power</span></td><td>IPA explores individual meaning-making; richness per participant matters more than coverage. Malterud's framework fits because it rewards depth over breadth.</td><td>6–15; justified by information power assessment</td></tr>
+      <tr><td><b>Thematic Analysis</b></td><td><span class="tag tgr">Inductive thematic saturation</span></td><td>TA's goal is theme generation and development; saturation is assessed at the level of the theme list</td><td>12 (homogeneous) to 30+ (heterogeneous)</td></tr>
+      <tr><td><b>Ethnography</b></td><td><span class="tag tco">Data saturation + prolonged engagement</span></td><td>Ethnography saturates through time and immersion, not just participant count; redundancy across field notes, observations, and documents</td><td>Months to years; no participant count rule</td></tr>
+      <tr><td><b>Case Study</b></td><td><span class="tag tpu">Analytical generalisation + information power</span></td><td>Case study seeks analytical (not statistical) generalisation; saturation assessed at the level of explanation building across cases</td><td>4–12 cases; determined by replication logic</td></tr>
+      <tr><td><b>Focus Groups</b></td><td><span class="tag tgr">Data saturation</span></td><td>Focus groups generate social/interactive data; saturation applies at the group level (not individual) — no new group dynamics or positions emerge</td><td>3–5 groups of 6–8; confirmed by data saturation</td></tr>
+      <tr><td><b>Narrative Inquiry</b></td><td><span class="tag tpu">Information power</span></td><td>Narrative inquiry focuses on depth of individual stories; power of each narrative matters more than number of narratives</td><td>3–10 participants; rich individual accounts</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip"><b>Saturation reporting best practice:</b> Always (1) state which type of saturation you used and cite the originating source; (2) describe your pre-specified stopping rule; (3) provide evidence that saturation was reached (e.g., "No new codes emerged in interviews 23–25"); (4) include a theme emergence table or saturation chart in your appendix; (5) distinguish data saturation (new topics) from theoretical saturation (category development) — examiners know the difference.</div>
+
+  <p style="font-size:11px;color:var(--tm);margin-top:1rem;line-height:1.85;border-top:.5px solid var(--bs);padding-top:.8rem">
+    <b>Sources for this section:</b> Charan, J. &amp; Biswas, T. (2013). How to calculate sample size for different study designs in medical research. <em>Indian Journal of Psychological Medicine</em>, 35(2):121–126 (PMC3775042). | Yamane, T. (1967). <em>Statistics: An introductory analysis</em> (2nd ed.). Harper &amp; Row. | Glaser, B. &amp; Strauss, A. (1967). <em>The discovery of grounded theory</em>. Aldine. | Malterud, K., Siersma, V.D. &amp; Guassora, A.D. (2016). Sample size in qualitative interview studies. <em>Qualitative Health Research</em>, 26(13), 1753–1760. | Guest, G., Bunce, A. &amp; Johnson, L. (2006). How many interviews are enough? <em>Field Methods</em>, 18(1), 59–82. | Saunders, B. et al. (2018). Saturation in qualitative research: exploring its conceptualization and operationalization. <em>Quality &amp; Quantity</em>, 52, 1893–1907. | Francis, J.J. et al. (2010). What is an adequate sample size? <em>Psychology &amp; Health</em>, 25(10), 1229–1245.
+  </p>
+</div>
+</main>
+</div>
+
+<script>
+function goSec(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.sbb').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.np').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.sbb').forEach(b=>{
+    if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
+  });
+  const navMap={onto:0,paradigm:1,methods:2,hypo:3,sampling:4,strategy:5,justify:6,fallback:7,validity:8,matrix:9,evidence:10};
+  const nps=document.querySelectorAll('.np');
+  if(navMap[id]!==undefined&&nps[navMap[id]])nps[navMap[id]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function filterSamp(type,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#st tbody tr[data-type]').forEach(row=>{
+    if(type==='all'){row.classList.remove('hidden');return;}
+    if(type==='prob'||type==='nonprob'){row.classList.toggle('hidden',row.dataset.type!==type);return;}
+    const d=row.dataset.design||'';
+    row.classList.toggle('hidden',!d.includes(type));
+  });
+}
+function toggleAcc(head){
+  head.classList.toggle('open');
+  const body=head.nextElementSibling;
+  body.classList.toggle('open');
+}
+</script>
+</body>
+</html>
